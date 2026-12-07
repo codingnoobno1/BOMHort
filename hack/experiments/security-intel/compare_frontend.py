@@ -102,7 +102,8 @@ for (name, ver), e in sorted(pkgs.items()):
         "deprecated": (pu or {}).get("isDeprecated"), "deprecated_reason": (pu or {}).get("deprecatedReason", ""),
         "published_at": (pu or {}).get("publishedAt"),
         "provenance": bool(pu and (pu.get("slsa") or pu.get("attestation"))) if pu and pu.get("answered") else None,
-        "lifecycle": eo["state"] if eo else "no_lifecycle_evidence",
+        # endoflife.date tracks runtimes/frameworks, not most libraries: absence is "no source", not a finding.
+        "lifecycle": eo["state"] if eo else "no_lifecycle_source",
     }
     vulnerable = row["npm_audit"] not in ("none", "unavailable") or bool(t)
     row["any_vuln"] = vulnerable
@@ -111,7 +112,6 @@ for (name, ver), e in sorted(pkgs.items()):
         if row["distance"] in ("minor", "patch"): cat["no_vuln_but_minor_or_patch_behind"] += 1
         if row["deprecated"]: cat["no_vuln_but_deprecated"] += 1
         if row["lifecycle"] == "eol": cat["no_vuln_but_eol"] += 1
-        if row["lifecycle"] == "no_lifecycle_evidence": cat["no_vuln_and_no_lifecycle_evidence"] += 1
     rows.append(row)
 
 # Scanner agreement (no ground truth: these are disagreements, not proven FP/FN).

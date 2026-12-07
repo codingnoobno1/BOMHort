@@ -87,12 +87,13 @@ jobs:
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: backend/go.mod
+          cache-dependency-path: backend/go.sum
       - name: Install Bandit, Semgrep, gosec (pinned versions)
         run: bash $EXP/install_tools.sh bandit semgrep gosec
       - name: Record environment
         run: |
           mkdir -p "$OUT/sast"
-          { echo "commit=$GITHUB_SHA"; go version; bandit --version | head -1; echo "semgrep=$(semgrep --version)"; gosec -version 2>&1 | head -3; } > "$OUT/sast/versions.txt" 2>&1
+          { echo "commit=$GITHUB_SHA"; go version; bandit --version | head -1; echo "semgrep=$(semgrep --version)"; go version -m "$(command -v gosec)" | awk '$1=="mod"{print "gosec=" $3}'; } > "$OUT/sast/versions.txt" 2>&1
       - name: Scan
         run: bash $EXP/run_sast.sh
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

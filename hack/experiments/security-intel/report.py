@@ -137,9 +137,9 @@ else:
 w("\n### E10 Source security\n")
 if sa:
     w(f"Tool state {sa['tool_state']}, tool errors {sa['tool_errors']}, findings {sa['findings']}\n\n")
-    w(table([{"tool|severity": k, "count": v} for k, v in sorted(sa["by_tool_severity"].items())], ["tool|severity", "count"]))
-    w("\n" + table([{"tool|scope": k, "count": v} for k, v in sorted(sa["by_tool_scope"].items())], ["tool|scope", "count"]))
-    w("\nMost frequent rules:\n\n" + table([{"rule": r, "count": c} for r, c in sa["top_rules"]], ["rule", "count"]))
+    w(table([dict(zip(("tool", "severity"), k.split("|")), count=v) for k, v in sorted(sa["by_tool_severity"].items())], ["tool", "severity", "count"]))
+    w("\n" + table([dict(zip(("tool", "scope"), k.split("|")), count=v) for k, v in sorted(sa["by_tool_scope"].items())], ["tool", "scope", "count"]))
+    w("\nMost frequent rules (unreviewed scanner output):\n\n" + table(sa["top_rules"], ["tool", "rule", "name", "cwe", "count"]))
     w("\nPer-finding locations: `e10_sast_findings.csv`.\n")
 else:
     w("UNAVAILABLE\n")
