@@ -1,0 +1,179 @@
+# Experiment only (branch exp02-security-intel of a personal fork); not intended
+# for upstream. Compares vulnerability scanning, SAST, DAST, dependency
+# freshness, lifecycle, publication status and artifact integrity on BOMHort
+# itself (E8-E13). See hack/experiments/security-intel/README.md.
+name: exp-security-intel
+
+on:
+  push:
+    branches: [exp02-security-intel]
+    paths:
+      - 'hack/experiments/security-intel/**'
+      - 'hack/experiments/dependency-intel/**'
+      - '.github/workflows/exp-security-intel.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: exp-security-intel-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  OUT: ${{ github.workspace }}/out
+  EXP: hack/experiments/security-intel
+
+jobs:
+  runtime:
+    name: E8 runtime lifecycle matrix (Node 16/18/22/24)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Trivy and Syft (pinned, checksum-verified)
+        run: bash $EXP/install_tools.sh trivy syft
+      - name: Record environment
+        run: |
+          mkdir -p "$OUT/runtime"
+          { echo "commit=$GITHUB_SHA"; echo "runner=$(. /etc/os-release; echo $PRETTY_NAME)"; docker version --format 'docker={{.Server.Version}}'
+            trivy --version | head -1; syft version | grep -i '^version'; python3 --version; } > "$OUT/runtime/versions.txt" 2>&1
+      - name: Build images and generate SBOMs
+        run: bash $EXP/run_runtime.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: e8-runtime
+          path: out/runtime/
+
+  frontend:
+    name: E9 BOMHort frontend dependencies
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Same Node.js major as the repository's own Frontend CI job.
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+      - name: Install Trivy (pinned, checksum-verified)
+        run: bash $EXP/install_tools.sh trivy
+      - name: Record environment
+        run: |
+          mkdir -p "$OUT/frontend"
+          { echo "commit=$GITHUB_SHA"; echo "node=$(node --version)"; echo "npm=$(npm --version)"; trivy --version | head -1; python3 --version; } > "$OUT/frontend/versions.txt" 2>&1
+      - name: npm audit / outdated / sbom, Trivy fs, E2/E4/E6/E7
+        run: bash $EXP/run_frontend.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: e9-frontend
+          path: |
+            out/frontend/
+            !out/frontend/pilot/raw/
+
+  sast:
+    name: E10 source security (Bandit, Semgrep, gosec)
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: backend/go.mod
+      - name: Install Bandit, Semgrep, gosec (pinned versions)
+        run: bash $EXP/install_tools.sh bandit semgrep gosec
+      - name: Record environment
+        run: |
+          mkdir -p "$OUT/sast"
+          { echo "commit=$GITHUB_SHA"; go version; bandit --version | head -1; echo "semgrep=$(semgrep --version)"; gosec -version 2>&1 | head -3; } > "$OUT/sast/versions.txt" 2>&1
+      - name: Scan
+        run: bash $EXP/run_sast.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: e10-sast
+          path: out/sast/
+
+  stack:
+    name: E11-E13 isolated BOMHort, ZAP baseline, controls
+    needs: [runtime, frontend]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        continue-on-error: true  # a failed upstream job is reported, not fatal
+        with:
+          name: e8-runtime
+          path: out/runtime
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        continue-on-error: true  # a failed upstream job is reported, not fatal
+        with:
+          name: e9-frontend
+          path: out/frontend
+      - name: Record environment
+        run: |
+          mkdir -p "$OUT/stack"
+          { echo "commit=$GITHUB_SHA"; docker version --format 'docker={{.Server.Version}}'; docker compose version; } > "$OUT/stack/versions.txt" 2>&1
+      - name: Start BOMHort, ingest generated SBOMs, probe API, ZAP baseline
+        env:
+          # License resolution asks GitHub; unauthenticated it stalls on the rate limit (same as ci.yml).
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash $EXP/run_stack.sh
+      - name: Controlled positive and negative cases
+        if: always()
+        run: python3 -I $EXP/controls.py | tee "$OUT/controls.log"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: e11-e13-stack
+          path: |
+            out/stack/
+            out/controls/controls.json
+            out/controls/controls.csv
+            out/controls.log
+
+  report:
+    name: Report
+    needs: [runtime, frontend, sast, stack]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        continue-on-error: true
+        with:
+          path: art
+      - name: Assemble
+        run: |
+          mkdir -p "$OUT"
+          for a in e8-runtime:runtime e9-frontend:frontend e10-sast:sast; do
+            [ -d "art/${a%%:*}" ] && cp -r "art/${a%%:*}" "$OUT/${a##*:}"; done
+          if [ -d art/e11-e13-stack ]; then
+            cp -r art/e11-e13-stack/stack "$OUT/stack" 2>/dev/null
+            mkdir -p "$OUT/controls"; cp art/e11-e13-stack/controls/* "$OUT/controls/" 2>/dev/null; cp art/e11-e13-stack/controls.log "$OUT/" 2>/dev/null; fi
+          echo "run=${{ github.run_id }} attempt=${{ github.run_attempt }} commit=$GITHUB_SHA ref=$GITHUB_REF" > "$OUT/run.txt"
+          echo "jobs: runtime=${{ needs.runtime.result }} frontend=${{ needs.frontend.result }} sast=${{ needs.sast.result }} stack=${{ needs.stack.result }}" >> "$OUT/run.txt"
+          python3 -I $EXP/report.py "$OUT"
+          cat "$OUT/REPORT.md" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: security-intel-report
+          path: |
+            out/REPORT.md
+            out/results.json
+            out/*.csv

@@ -1,0 +1,9 @@
+{
+  "name": "bomhort-exp-runtime-fixture",
+  "version": "1.0.0",
+  "private": true,
+  "description": "E8 fixture: the same dependency-free app on four Node.js runtimes",
+  "main": "server.js",
+  "license": "Apache-2.0",
+  "engines": { "node": ">=16" }
+}

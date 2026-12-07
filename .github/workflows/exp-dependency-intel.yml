@@ -12,7 +12,7 @@ on:
   workflow_dispatch:
     inputs:
       crosscheck:
-        description: 'Run E6 (crates.io / PyPI / npm / Go proxy vs deps.dev isDeprecated)'
+        description: 'Run E6 (crates.io / PyPI / npm / Go proxy / NuGet vs deps.dev isDeprecated)'
         type: boolean
         default: true
 
@@ -34,6 +34,8 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: bash hack/experiments/dependency-intel/fetch_corpus.sh
+      - name: Build hash corpus (npm sbom from pinned lockfiles)
+        run: bash hack/experiments/dependency-intel/fetch_hash_corpus.sh
       - name: Run pilot
         env:
           SKIP: ${{ github.event_name == 'workflow_dispatch' && !inputs.crosscheck && '--skip-crosscheck' || '' }}
@@ -54,6 +56,8 @@ jobs:
           path: |
             exp/results/
             exp/corpus-github/
+            exp/corpus-hashes/
+            exp/commits-hashes.txt
           retention-days: 30
 
   airgap:
