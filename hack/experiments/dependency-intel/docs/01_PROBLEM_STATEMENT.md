@@ -28,7 +28,7 @@ component but are not stored or exposed.
 | End-of-life evaluation | No | No | E5, E8, E12 |
 | Runtime identity coverage | Depends on the SBOM generator; BOMHort ingests what it is given | Runtime components appear only if the SBOM lists them | E8 |
 | Evidence freshness | `fetched_at` stored in `registry_license_cache`, not used when the cache is loaded ([`queries_registry_cache.go:10`](https://github.com/codingnoobno1/BOMHort/blob/6bce5290ded00cc9a855579d38d1a8d0d4d71471/backend/internal/clickhouse/queries_registry_cache.go#L10)) | No | [findings/CACHE_FRESHNESS.md](findings/CACHE_FRESHNESS.md) |
-| Explicit unknown / not-evaluated state | License sources are recorded (`package_license_sources`, migration 024); no equivalent for other signals. An unknown SBOM id returns 200 with `[]` | No | [findings/NONEXISTENT_SBOM_API.md](findings/NONEXISTENT_SBOM_API.md) |
+| Explicit unknown / not-evaluated state | License sources are recorded (`package_license_sources`, migration 024); no equivalent for other signals. An unknown SBOM id returns 200 with `[]` on `/vulnerabilities` and `/licenses`, 404 on `/dependencies` and `/detail` | No | [findings/NONEXISTENT_SBOM_API.md](findings/NONEXISTENT_SBOM_API.md) |
 | Dependency intelligence in API and UI | No | No | E12 |
 | Publication status (deprecated, yanked, retracted, unlisted) | No | No | E4, E6, E12 |
 | Component-level digest check | Package checksums are not parsed into the model or stored in `sbom_packages`. When the original-document store is configured (migration 014 keeps a reference to the original bytes in a blob store), the checksums survive in raw form only | No | E7, E12; search for `checksum`/`hashes` in `backend/` at `6bce529` finds only SBOM file content hashes |

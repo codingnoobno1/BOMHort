@@ -33,14 +33,14 @@ python3 -I hack/experiments/dependency-intel/pilot.py --corpus=corpus --offline-
 CI: push to `exp01` (path filter `hack/experiments/dependency-intel/**`) or
 dispatch `exp-dependency-intel` manually.
 
-## E7 five-repository corpus (not yet committed on `exp01`)
+## E7 five-repository corpus (committed on `exp01` in `aebfd60`; run by `exp-dependency-intel.yml`)
 
 ```bash
 bash hack/experiments/dependency-intel/fetch_hash_corpus.sh   # needs npm >= 9.5
 python3 -I hack/experiments/dependency-intel/pilot.py --corpus=corpus-github
 ```
 
-## Phase 2: E8–E13 (`exp02-security-intel`, commit `a24a430`)
+## Phase 2: E8–E13 (`exp02-security-intel`, commit `592e52a`)
 
 Requirements: Docker with Compose, Node 22 + npm, Go (version from
 `backend/go.mod`), Python 3. **Run E11/E12 only on a throwaway host**: it
@@ -59,13 +59,24 @@ python3 -I hack/experiments/security-intel/controls.py  # E13
 python3 -I hack/experiments/security-intel/report.py "$OUT"
 ```
 
+From `592e52a`, `run_runtime.sh` also runs `sbom_inventory.py` and
+`runtime_identity.py`, and `run_frontend.sh` runs `validate_versions.py --hash`
+(downloads tarballs and hashes the bytes; never extracts them) and the
+stale-metadata reproduction:
+
+```bash
+EXP_PILOT=hack/experiments/dependency-intel/pilot.py python3 -I hack/experiments/security-intel/test_stale_cache.py -v
+```
+
 CI: push to `exp02-security-intel` or dispatch `exp-security-intel`.
 
 ## Safety properties of the scripts
 - `npm ci --ignore-scripts`; lockfile hash checked before and after.
 - Runtime containers execute only `node --version` / `cat /etc/os-release`
   with `--network none`.
-- Package tarballs are never downloaded; E7 uses registry metadata.
+- Package code never runs. From `592e52a`, `validate_versions.py --hash` downloads
+  tarballs and hashes their bytes only (never extracted, installed or executed);
+  the pilot's E7 uses registry metadata.
 - Scanner binaries are SHA-256 verified; Docker images by digest.
 - ZAP baseline is passive and targets only `localhost`.
 

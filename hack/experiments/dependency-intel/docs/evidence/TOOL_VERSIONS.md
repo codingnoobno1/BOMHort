@@ -24,7 +24,7 @@ pass for `exp-security-intel.yml`).
 | Syft | 1.57.2 | SHA-256 `ad92bd3ec1b94a3df01d4d0aec199afa9c42b72e86da436ff5f837914d32706b` | `Version: 1.57.2` |
 | Semgrep | 1.188.0 | pip version pin, no hash | `semgrep=1.188.0` |
 | Bandit | 1.9.4 | pip version pin, no hash | `bandit 1.9.4` |
-| gosec | v2.30.0 | `go install …@v2.30.0` (Go module checksum database) | `Version: dev` at `f0f390d`; module version recorded from `a24a430` |
+| gosec | v2.30.0 | `go install …@v2.30.0` (Go module checksum database) | `Version: dev` at `f0f390d`; `gosec=v2.30.0` from `a24a430` |
 | OWASP ZAP | 2.17.1 | image digest `sha256:d0fa70b1d435b883ed66ab97f8b50a5406dc75e9fbaeef80a8884293c8f9437c` | — |
 
 ## Runtimes and platform (reported, run 47882296855)
@@ -37,6 +37,8 @@ pass for `exp-security-intel.yml`).
 | Python | 3.14.4 |
 | Node / npm (E9) | v22.23.5 / 10.9.9 |
 | Go (E10) | go1.26.9 linux/amd64 (from `backend/go.mod`) |
+| Trivy vulnerability DB (run 47922156059) | updated 2026-12-07T13:03:22Z; downloaded 21:23:03Z (E8) and 21:23:15Z (E9) |
+| Run metadata | from `592e52a`, every job's `versions.txt` records commit, run id, attempt and UTC time; `timestamps.txt`/`steps.txt` record start and finish |
 
 ## Base images (E8, pinned by digest)
 See [E8](../experiments/E08_RUNTIME_IMAGE_MATRIX.md) and

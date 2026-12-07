@@ -14,7 +14,10 @@ component name (`node`, `nodejs`, `node.js`) and PURL
 |---|---|
 | With default settings, Syft 1.57.2 lists a Node.js runtime component with the exact version | yes, 4 images |
 | Trivy 0.77.0 SBOMs contain no component named `node`/`nodejs` with a runtime PURL | yes, 4 images |
-| Trivy SBOMs contain no trace of the Node.js version anywhere | **not tested** (CPE, properties, metadata not inspected) |
+| Trivy 0.77.0 SBOMs (CycloneDX and SPDX, default and `--detection-priority comprehensive`) contain the exact Node.js version string nowhere: no package, CPE or property | yes, 4 images, run [47922156059](https://github.com/codingnoobno1/BOMHort/actions/runs/47922156059) (full-document string search) |
+| Trivy's JSON report (`--list-all-pkgs`) has the version only as image configuration (`Metadata.ImageConfig.config.Env[]` `NODE_VERSION`, and build `history[]`) | yes, 4 images, same run |
+| Syft records it as component version, PURL and CPE (CycloneDX); version, PURL and CPE in `externalRefs` (SPDX) | yes, same run |
+| BOMHort could evaluate runtime EOL from a Trivy SBOM | **no**: there is no runtime component, and BOMHort does not ingest image `ENV`; BOMHort has no lifecycle evaluation at all today |
 | Other runtimes (Python, Java, Go) behave the same | **not tested** |
 | The SBOMs from BOMHort's users look like this | **not tested** |
 
@@ -24,9 +27,9 @@ component name (`node`, `nodejs`, `node.js`) and PURL
 |---|---|---|---|
 | PURL | `pkg:generic/node@22.23.5`, `pkg:deb/debian/nodejs@…` | high | yes |
 | Component name + version | `name: node`, `version: 22.23.5` | medium | yes |
-| CPE | `cpe:2.3:a:nodejs:node.js:22.23.5:…` | medium | no |
-| SBOM properties | generator-specific `properties[]` | low, generator-specific | no |
-| Image metadata | `ENV NODE_VERSION`, labels | outside the SBOM; BOMHort does not receive it | no |
+| CPE | `cpe:2.3:a:nodejs:node.js:22.23.5:…` | medium | yes (run 47922156059): present in Syft, absent in Trivy |
+| SBOM properties | generator-specific `properties[]` | low, generator-specific | yes: version not found in properties of any generator |
+| Image metadata | `ENV NODE_VERSION`, labels | outside the SBOM; BOMHort does not receive it | yes: `ENV NODE_VERSION` present in all four images; Trivy JSON shows it, no SBOM does |
 
 A matcher must not invent a runtime identity from weak evidence (for
 example from npm's bundled packages under `lang-pkgs:node-pkg`).

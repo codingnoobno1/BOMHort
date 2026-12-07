@@ -24,7 +24,7 @@ conversion), none of which a dependency scanner reports.
 | Commit | `f0f390d` (`exp02-security-intel`) |
 | CI run | [47882296855](https://github.com/codingnoobno1/BOMHort/actions/runs/47882296855), attempts 1 and 2, job E10 |
 | Go | go1.26.9 linux/amd64 |
-| gosec | **v2.30.0** pinned in [`install_tools.sh`](https://github.com/codingnoobno1/BOMHort/blob/f0f390d2d7714b4804a8d690cac94169ef0321b8/hack/experiments/security-intel/install_tools.sh) (`go install …@v2.30.0`); the binary reported `dev` because `go install` does not stamp a version. Commit `a24a430` records the module version: run [47914343201](https://github.com/codingnoobro1/BOMHort/actions/runs/47914343201) reports `gosec=v2.30.0` with the same 62 findings |
+| gosec | **v2.30.0** pinned in [`install_tools.sh`](https://github.com/codingnoobno1/BOMHort/blob/f0f390d2d7714b4804a8d690cac94169ef0321b8/hack/experiments/security-intel/install_tools.sh) (`go install …@v2.30.0`); the binary reported `dev` because `go install` does not stamp a version. Commit `a24a430` records the module version: run [47914343201](https://github.com/codingnoobno1/BOMHort/actions/runs/47914343201) reports `gosec=v2.30.0` with the same 62 findings |
 | Semgrep | 1.188.0, rulesets `p/javascript`, `p/typescript` fetched at run time (not content-pinned), `--metrics=off` |
 | Bandit | 1.9.4 |
 
@@ -51,7 +51,7 @@ bash hack/experiments/security-intel/install_tools.sh bandit semgrep gosec
 bash hack/experiments/security-intel/run_sast.sh
 ```
 
-## Results (identical in attempts 1 and 2)
+## Results (identical in attempts 1 and 2 and run 47914343201)
 
 | Tool | Findings | Severity |
 |---|---:|---|
@@ -59,6 +59,16 @@ bash hack/experiments/security-intel/run_sast.sh
 | Bandit | 5 | High 2, Medium 3 (all in experiment scripts) |
 | Semgrep | 0 | — |
 | **Total** | **62** | |
+
+Run [47922156059](https://github.com/codingnoobno1/BOMHort/actions/runs/47922156059)
+(`592e52a`): gosec and Semgrep unchanged; Bandit 8 (High 3, Medium 5),
+because the commit added experiment code: two more `urllib.request.urlopen`
+calls (`probe_bomhort.py` evidence capture, `validate_versions.py`; B310
+3 → 5) and a SHA-1 cache key in `test_stale_cache.py` (B324 2 → 3). BOMHort
+code is unaffected.
+
+**Raw findings: 62 (65 at `592e52a`). Manually confirmed vulnerabilities: 0;
+no triage was performed.**
 
 Leading rules, with scanner rule ID and CWE separated:
 

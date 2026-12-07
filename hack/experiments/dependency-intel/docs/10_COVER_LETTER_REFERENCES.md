@@ -36,11 +36,11 @@ provenance. Details: [02_MENTORSHIP_OBJECTIVES.md](02_MENTORSHIP_OBJECTIVES.md).
 
 | # | Finding | Numbers | Evidence |
 |---|---|---|---|
-| 1 | No reported vulnerability does not mean current | BOMHort UI: 0 of 402 vulnerable (npm audit, Trivy); 211 of 402 behind deps.dev default (53 major, 158 minor/patch) | [E9](experiments/E09_FRONTEND_SECURITY_INTELLIGENCE.md), run [47882296855](https://github.com/codingnoobro1/BOMHort/actions/runs/47882296855) attempts 1–2, [47914343201](https://github.com/codingnoobro1/BOMHort/actions/runs/47914343201) |
-| 2 | Runtime EOL depends on the SBOM generator | Node 16/18/22/24 images: Syft named the exact runtime in 8 of 8 SBOMs, Trivy in 0 of 8 (by name/PURL); Node 16 and 18 are EOL | [E8](experiments/E08_RUNTIME_IMAGE_MATRIX.md), same runs |
-| 3 | The API exposes none of the intelligence signals | 17 SBOMs, 17,625 records: no key for latest, distance, lifecycle, publication, provenance; `image_digest` is image-level | [E12](experiments/E12_BOMHORT_API_INTEGRATION.md), [source](https://github.com/codingnoobro1/BOMHort/blob/6bce5290ded00cc9a855579d38d1a8d0d4d71471/db/migrations/032_image_identity.up.sql) |
-| 4 | Cached evidence needs an age | Planted stale default version served unflagged; production `registry_license_cache` stores `fetched_at` but never reads it | [CACHE_FRESHNESS](findings/CACHE_FRESHNESS.md), [source](https://github.com/codingnoobro1/BOMHort/blob/6bce5290ded00cc9a855579d38d1a8d0d4d71471/backend/internal/clickhouse/queries_registry_cache.go#L10) |
-| 5 | Publication and integrity are feasible, with limits | 4,381 of 4,489 versions have `publishedAt`, 40 deprecated; deps.dev `isDeprecated` matched registries in 24 of 24 control checks; 402 of 402 UI hashes verified, tamper detected | [E4](experiments/E04_PUBLICATION_METADATA.md), [E6](experiments/E06_REGISTRY_STATUS.md), [E7](experiments/E07_DIGEST_CONSISTENCY.md); lockfile hashes copy the registry, so this shows feasibility only |
+| 1 | No reported vulnerability does not mean current | BOMHort UI: 0 of 402 vulnerable (npm audit, Trivy); 211 of 402 behind (53 major, 158 minor/patch); deps.dev and the npm registry agree on all 211 | [E9](experiments/E09_FRONTEND_SECURITY_INTELLIGENCE.md), run [47882296855](https://github.com/codingnoobno1/BOMHort/actions/runs/47882296855) attempts 1–2, [47914343201](https://github.com/codingnoobno1/BOMHort/actions/runs/47914343201), [47922156059](https://github.com/codingnoobno1/BOMHort/actions/runs/47922156059) |
+| 2 | Runtime EOL depends on the SBOM generator | Node 16/18/22/24 images: Syft named the exact runtime in 8 of 8 SBOMs; Trivy's SBOMs carry the version nowhere (also with `--detection-priority comprehensive`), only its JSON report's image `ENV`; Node 16 and 18 are EOL | [E8](experiments/E08_RUNTIME_IMAGE_MATRIX.md), same runs |
+| 3 | The API exposes none of the intelligence signals | 17 SBOMs, 17,625 records: no key for latest, distance, lifecycle, publication, provenance; `image_digest` is image-level; 4,890 of 4,894 package records have a version (the other 12,731 records are Syft CycloneDX file entries) | [E12](experiments/E12_BOMHORT_API_INTEGRATION.md), [source](https://github.com/codingnoobno1/BOMHort/blob/6bce5290ded00cc9a855579d38d1a8d0d4d71471/db/migrations/032_image_identity.up.sql) |
+| 4 | Cached evidence needs an age | Planted stale default version served unflagged; production `registry_license_cache` stores `fetched_at` but never reads it | [CACHE_FRESHNESS](findings/CACHE_FRESHNESS.md), [source](https://github.com/codingnoobno1/BOMHort/blob/6bce5290ded00cc9a855579d38d1a8d0d4d71471/backend/internal/clickhouse/queries_registry_cache.go#L10) |
+| 5 | Publication and integrity are feasible, with limits | 4,381 of 4,489 versions have `publishedAt`, 40 deprecated; deps.dev `isDeprecated` matched registries in 24 of 24 control checks; 402 of 402 UI hashes match, including SHA-512 computed from the tarballs; tamper detected; `npm audit signatures` verified 132 attestations | [E4](experiments/E04_PUBLICATION_METADATA.md), [E6](experiments/E06_REGISTRY_STATUS.md), [E7](experiments/E07_DIGEST_CONSISTENCY.md); lockfile hashes copy the registry, so this shows feasibility only |
 
 ## 4. Existing versus missing capabilities
 Full matrix: [04_CAPABILITY_GAP_ANALYSIS.md](04_CAPABILITY_GAP_ANALYSIS.md).
@@ -71,11 +71,12 @@ Full matrix: [04_CAPABILITY_GAP_ANALYSIS.md](04_CAPABILITY_GAP_ANALYSIS.md).
 
 | Run | Commit | Scope |
 |---|---|---|
-| [47843041040](https://github.com/codingnoobro1/BOMHort/actions/runs/47843041040) | `27a771c` | E1–E6, offline (first run) |
-| [47851221517](https://github.com/codingnoobro1/BOMHort/actions/runs/47851221517) | `6bce529` | E1–E6, offline (reference) |
-| [47882296855 attempt 1](https://github.com/codingnoobro1/BOMHort/actions/runs/47882296855/attempts/1) | `f0f390d` | E8–E13 |
-| [47882296855 attempt 2](https://github.com/codingnoobro1/BOMHort/actions/runs/47882296855/attempts/2) | `f0f390d` | E8–E13 (re-run) |
-| [47914343201](https://github.com/codingnoobro1/BOMHort/actions/runs/47914343201) | `a24a430` | E8–E13 (report fixes) |
+| [47843041040](https://github.com/codingnoobno1/BOMHort/actions/runs/47843041040) | `27a771c` | E1–E6, offline (first run) |
+| [47851221517](https://github.com/codingnoobno1/BOMHort/actions/runs/47851221517) | `6bce529` | E1–E6, offline (reference) |
+| [47882296855 attempt 1](https://github.com/codingnoobno1/BOMHort/actions/runs/47882296855/attempts/1) | `f0f390d` | E8–E13 |
+| [47882296855 attempt 2](https://github.com/codingnoobno1/BOMHort/actions/runs/47882296855/attempts/2) | `f0f390d` | E8–E13 (re-run) |
+| [47914343201](https://github.com/codingnoobno1/BOMHort/actions/runs/47914343201) | `a24a430` | E8–E13 (report fixes) |
+| [47922156059](https://github.com/codingnoobno1/BOMHort/actions/runs/47922156059) | `592e52a` | E8–E13 (normalisation, registry validation, independent hashing, signatures, identity variants) |
 
 Index with artifacts and expiry: [evidence/RUN_INDEX.md](evidence/RUN_INDEX.md).
 
@@ -109,8 +110,9 @@ primary goals in small PRs, two weeks for optional work or buffer.
 [07_LIMITATIONS.md](07_LIMITATIONS.md). Most important:
 - One day of data; one SBOM generator for E1–E6; npm only for E7.
 - Results come from CI job summaries; artifacts were not inspected.
-- Not verified: 690/40 provenance counts; cause of 12,723 versionless
-  records in E12. Pending: five-repository E7 corpus.
+- Not verified: 690/40 provenance counts. Open: why 132 attestations
+  verify while 220 packages carry attestation metadata. Pending:
+  five-repository E7 corpus (CI run 47919370219).
 
 ## 11. Flexibility
 [09_MENTOR_FLEXIBILITY.md](09_MENTOR_FLEXIBILITY.md): schema, cache,
@@ -133,9 +135,10 @@ running API as test subjects.
 > Before writing code for #509 and #510 I ran controlled experiments on a
 > fork. On BOMHort's own frontend, npm audit and Trivy report no known
 > vulnerability for any of 402 installed packages, yet 211 of them are behind
-> the default upstream version on deps.dev, 53 by a major version. In a
+> the latest stable release, 53 by a major version; deps.dev and the npm
+> registry agree on every one. In a
 > four-runtime Node.js image matrix, Syft recorded the exact runtime version
-> in every SBOM while Trivy's SBOMs, by name and PURL, did not, so whether an
+> in every SBOM while Trivy's SBOMs did not contain it at all, so whether an
 > end-of-life runtime is visible depends on the generator. A disposable
 > BOMHort exposed none of the intelligence signals through its API. Two of 42
 > controls failed: a cached value was served without its age, and an unknown

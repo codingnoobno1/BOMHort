@@ -4,7 +4,8 @@
 | Finding | Experiment |
 |---|---|
 | 28 of 4,973 library-corpus PURLs match an endoflife.date product; 14 of those lack a usable version | [E5](../experiments/E05_END_OF_LIFE.md) |
-| Syft names the Node.js runtime in 4 of 4 images, Trivy in 0 of 4 (name/PURL) | [E8](../experiments/E08_RUNTIME_IMAGE_MATRIX.md) |
+| Syft names the Node.js runtime in 4 of 4 images (PURL, name, CPE); Trivy's SBOMs carry the version nowhere, also with `--detection-priority comprehensive`; only Trivy's JSON report shows the image `ENV NODE_VERSION` | [E8](../experiments/E08_RUNTIME_IMAGE_MATRIX.md) |
+| Image vulnerability counts: 0 attributed to the runtime because Trivy does not identify it | E8 (run 47922156059) |
 | Node 16/18 EOL, 22/24 supported: official schedule and endoflife.date agree on `isEol` | E8, E13 |
 | endoflife.date reports `isMaintained: True` together with `isEol: True` for Node 16/18 | E8 |
 

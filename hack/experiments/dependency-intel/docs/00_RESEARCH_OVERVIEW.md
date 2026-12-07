@@ -69,13 +69,13 @@ flowchart LR
 | E4 | [E04](experiments/E04_PUBLICATION_METADATA.md) | #529, #516 | 4,381 of 4,489 requested versions have `publishedAt`; 40 deprecated | CI verified |
 | E5 | [E05](experiments/E05_END_OF_LIFE.md) | #510 | 28 of 4,973 PURLs matched an endoflife.date product | CI verified |
 | E6 | [E06](experiments/E06_REGISTRY_STATUS.md) | #529 | 1,708 versions compared, no disagreement in run 2; 3 Go disagreements in run 1 | CI verified (partial scope) |
-| E7 | [E07](experiments/E07_DIGEST_CONSISTENCY.md) | #516 | 402 of 402 BOMHort UI hashes verified; tamper control detected | CI verified for BOMHort UI only |
+| E7 | [E07](experiments/E07_DIGEST_CONSISTENCY.md) | #516 | 402 of 402 BOMHort UI hashes match: metadata comparison and SHA-512 computed from tarballs; tamper detected; `npm audit signatures` verified 132 attestations | CI verified for BOMHort UI only |
 | Offline | [OFFLINE_REGRESSION](experiments/OFFLINE_REGRESSION.md) | all | 83 of 83 lookups `not_evaluated`, none `current` | CI verified |
-| E8 | [E08](experiments/E08_RUNTIME_IMAGE_MATRIX.md) | #510 | Syft named Node.js in 4 of 4 images, Trivy in 0 of 4 (by name/PURL) | CI verified |
-| E9 | [E09](experiments/E09_FRONTEND_SECURITY_INTELLIGENCE.md) | #509 | 211 of 402 packages behind deps.dev's default, 0 known vulnerabilities | CI verified |
-| E10 | [E10](experiments/E10_STATIC_ANALYSIS.md) | — | 62 raw findings, unreviewed | CI verified |
+| E8 | [E08](experiments/E08_RUNTIME_IMAGE_MATRIX.md) | #510 | Syft named Node.js in 4 of 4 images (PURL, name, CPE); Trivy's SBOMs carry the version nowhere, only its JSON report's image `ENV` | CI verified |
+| E9 | [E09](experiments/E09_FRONTEND_SECURITY_INTELLIGENCE.md) | #509 | 211 of 402 packages behind; deps.dev and the npm registry agree on all 211; 0 known vulnerabilities | CI verified |
+| E10 | [E10](experiments/E10_STATIC_ANALYSIS.md) | — | 62 raw findings (65 after new experiment scripts), 0 confirmed | CI verified |
 | E11 | [E11](experiments/E11_DYNAMIC_ANALYSIS.md) | — | Passive scan: header, CSP, SRI and CORS observations | CI verified |
-| E12 | [E12](experiments/E12_BOMHORT_API_INTEGRATION.md) | all | No API field for latest, distance, lifecycle, publication, provenance | CI verified |
+| E12 | [E12](experiments/E12_BOMHORT_API_INTEGRATION.md) | all | No API field for latest, distance, lifecycle, publication, provenance; 4,890 of 4,894 package records have a version (the rest are file records) | CI verified |
 
 ## Proposed production architecture (summary)
 

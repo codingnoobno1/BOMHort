@@ -22,7 +22,13 @@ are not.
 ## Test environment
 As [E11](E11_DYNAMIC_ANALYSIS.md): disposable compose stack on the runner,
 run [47882296855](https://github.com/codingnoobno1/BOMHort/actions/runs/47882296855)
-attempts 1 and 2. 17 SBOMs ingested: 16 from E8 (4 images × Trivy/Syft ×
+attempts 1 and 2, [47914343201](https://github.com/codingnoobno1/BOMHort/actions/runs/47914343201),
+and [47922156059](https://github.com/codingnoobno1/BOMHort/actions/runs/47922156059)
+(`592e52a`; record kinds, document inventory, unknown-id evidence on four
+routes; stack job 21:29–21:38 UTC, 2026-12-07). BOMHort used its default
+native parsers (`USE_PROTOBOM` unset), dispatched in
+[`sbom/parse.go`](https://github.com/codingnoobno1/BOMHort/blob/6bce5290ded00cc9a855579d38d1a8d0d4d71471/backend/internal/sbom/parse.go#L120-L143).
+17 SBOMs ingested: 16 from E8 (4 images × Trivy/Syft ×
 CycloneDX/SPDX) and `bomhort-ui.cdx.json` from E9.
 
 ## Methodology
@@ -37,16 +43,21 @@ CycloneDX/SPDX) and `bomhort-ui.cdx.json` from E9.
    `checksum|hash|digest`, `provenance|attest`). A matching key makes the
    signal `needs_manual_review`.
 4. Negative control: `GET /api/v1/sboms/00000000-0000-4000-8000-000000000000/vulnerabilities`
-   must return 404 or 400.
+   must return 404 or 400. From `592e52a` the probe also records status,
+   content type and body for `/dependencies`, `/detail` and `/licenses`, and
+   for an existing SBOM without findings as contrast.
+5. From `592e52a`, each record gets a kind (`package_with_purl` / `no_purl`),
+   and [`sbom_inventory.py`](https://github.com/codingnoobno1/BOMHort/blob/592e52a7b22743925c95d299b95e61cfd67ef782/hack/experiments/security-intel/sbom_inventory.py)
+   counts each ingested document before BOMHort sees it.
 
 ## Positive and negative controls
-Unknown SBOM id → expected 404, observed **200** (failed, both attempts);
-see [findings/NONEXISTENT_SBOM_API.md](../findings/NONEXISTENT_SBOM_API.md).
+Unknown SBOM id → expected 404, observed **200** on `/vulnerabilities` (failed
+in all four runs); see [findings/NONEXISTENT_SBOM_API.md](../findings/NONEXISTENT_SBOM_API.md).
 
 ## Reproduction commands
 See [E11](E11_DYNAMIC_ANALYSIS.md); `run_stack.sh` runs the probe.
 
-## Results (identical counts in attempts 1 and 2)
+## Results (identical counts in all four runs)
 
 SBOMs 17; component records 17,625.
 
@@ -76,44 +87,52 @@ It is an image-level value per SBOM
 present for 12 of 17 SBOMs, and changed between attempts because the
 fixture images were rebuilt. It is not a per-package artifact digest.
 
-### The 12,723 records without a version
-The four Syft CycloneDX SBOMs contribute 13,845 records, about 12× the ~300
-of the other three formats for the same image. The license-source breakdown
-reports 12,731 records with `no-purl`. Together this indicates that the
-empty-version records are mostly Syft CycloneDX entries without a PURL —
-most likely file-level components — rather than packages with a missing
-version. **This has not been confirmed record by record**; the per-record
-data is in `signals.csv` in the `e11-e13-stack` artifact (not inspected).
-See [findings/SBOM_NORMALIZATION.md](../findings/SBOM_NORMALIZATION.md).
+### The 12,723 records without a version (resolved in run 47922156059)
 
-### Corrected capability matrix (package records only, provisional)
-Until the artifact is inspected, the defensible statement is:
+| Record kind | Count |
+|---|---:|
+| All component records | 17,625 |
+| Records without a PURL | 12,731 |
+| of which carry a version anyway | 12 |
+| **Package records (with a PURL)** | **4,894** |
+| with a version | 4,890 (99.92%) |
+| with a license | 4,854 (99.18%) |
+| Unique package identities (PURL without qualifiers) | 1,135 (402 from the UI SBOM) |
+| Runtime components | 8 (one per Syft SBOM) |
 
-| Signal | Status in API |
-|---|---|
-| installed_version | exposed |
-| known_vulnerabilities | exposed |
-| license | exposed |
-| latest_stable_version, version_distance | not exposed |
-| lifecycle_status | not exposed |
-| publication_status | not exposed |
-| artifact_digest_consistency | not exposed (only image-level `image_digest`) |
-| provenance_availability | not exposed |
+The records without a PURL are the CycloneDX `type: file` components of the
+four Syft CycloneDX SBOMs (3,202 + 3,193 + 3,188 + 3,136 = 12,719 file
+records). The API returned exactly as many records as each document has
+top-level components, for all 17 SBOMs. Cause and generator comparison:
+[findings/SBOM_NORMALIZATION.md](../findings/SBOM_NORMALIZATION.md).
 
-Percentages of "missing version" or "missing license" are **not** stated,
-because the denominator would include non-package records.
+### Corrected capability matrix (package records, 4,894)
+
+| Signal | Status in API | Coverage of package records |
+|---|---|---|
+| installed_version | exposed | 4,890 of 4,894 |
+| known_vulnerabilities | exposed | answered for all |
+| license | exposed | 4,854 of 4,894 |
+| latest_stable_version, version_distance | not exposed | 0 |
+| lifecycle_status | not exposed | 0 |
+| publication_status | not exposed | 0 |
+| artifact_digest_consistency | not exposed (only image-level `image_digest`) | 0 |
+| provenance_availability | not exposed | 0 |
+
+File records are not counted as missing dependency versions.
 
 ## Failed controls
-Unknown SBOM id → 200 `[]` on `/vulnerabilities`.
+Unknown SBOM id → 200 `[]` on `/vulnerabilities` (and on `/licenses`, recorded
+from run 47922156059); 404 on `/dependencies` and `/detail`.
 
 ## Interpretation
-H4 holds for the tested endpoints. The large missing-version count is a
-normalisation question (file vs package records), not evidence that BOMHort
-loses versions.
+H4 holds for the tested endpoints. BOMHort keeps versions for 99.92% of
+package records; the large missing-version count came from file records that
+the CycloneDX parser ingests as components.
 
 ## Limitations
-- Keys were matched by pattern and reviewed by hand; endpoints not called
-  (`/licenses`, packages search) were not checked.
+- Keys were matched by pattern and reviewed by hand; packages search was not
+  called.
 - One ingestion configuration (default `.env.example`).
 
 ## Proposed production contribution

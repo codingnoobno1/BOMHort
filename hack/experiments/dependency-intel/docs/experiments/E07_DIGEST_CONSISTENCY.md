@@ -38,7 +38,8 @@ registry); the check is cheap; a deliberately altered hash is detected.
 5. Provenance: npm `dist.attestations.provenance` vs deps.dev
    `slsaProvenances[]`/`attestations[]`; attested source repository vs
    `repository` in package.json.
-6. No tarball is downloaded or executed.
+6. The pilot downloads no tarball. The separate check in run 47922156059
+   downloads each tarball and hashes the bytes; nothing is extracted or run.
 
 ## Positive and negative controls
 E13 (both attempts, all pass): identical SHA-512 → `verified`; one hex digit
@@ -69,6 +70,27 @@ python3 -I hack/experiments/dependency-intel/pilot.py --corpus=corpus-github
 
 So npm reports provenance for 220 of 402 packages, deps.dev for 218.
 
+### Three integrity checks and two provenance checks, kept separate
+Run [47922156059](https://github.com/codingnoobno1/BOMHort/actions/runs/47922156059)
+(`592e52a`) added an independent hash and a cryptographic check
+([`validate_versions.py --hash`](https://github.com/codingnoobno1/BOMHort/blob/592e52a7b22743925c95d299b95e61cfd67ef782/hack/experiments/security-intel/validate_versions.py),
+`npm audit signatures`):
+
+| Check | What is compared | Result (402 packages) |
+|---|---|---|
+| 1. SBOM vs registry **metadata** (pilot E7) | CycloneDX `hashes[]` vs `dist.integrity`/`dist.shasum` | 402 verified |
+| 2. Lockfile vs registry metadata | `integrity` vs `dist.integrity` | 402 match |
+| 3. **Independently computed** | SHA-512 of the downloaded tarball bytes (never extracted or run) vs lockfile and vs registry | 402 / 402 match (402 tarballs, HTTP 200) |
+| Provenance **availability** | npm `dist.attestations` / deps.dev `slsaProvenances`+`attestations` | 220 / 218 |
+| Provenance **verified** | `npm audit signatures`: registry ECDSA signatures and Sigstore attestations checked by npm | 285 signatures verified, 132 attestations verified, 0 missing, 0 invalid |
+
+Checks 1 and 2 only compare stored values; check 3 is the only one that
+looks at the bytes. Availability says an attestation exists; only
+`npm audit signatures` verified any. The gap between 220 available and 132
+verified attestations is **not explained** yet; `npm audit signatures` covers
+installed packages only, and its audited count is in `npm-audit-signatures.txt`
+(`e9-frontend` artifact, not inspected).
+
 ### Five-repository corpus
 A result of "five commit-pinned npm SBOMs with 3,894 component entries" was
 reported from a local run of `fetch_hash_corpus.sh` (axios, node-red,
@@ -95,7 +117,8 @@ None.
 
 ## Limitations
 - npm only; PyPI and Maven need SBOMs that carry their hashes.
-- Provenance presence is recorded, not cryptographically verified. deps.dev's
+- Provenance verification relies on the npm CLI (`npm audit signatures`);
+  the experiment does not verify Sigstore bundles itself. deps.dev's
   `verified` field is deps.dev's claim, not checked here.
 
 ## Proposed production contribution

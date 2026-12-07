@@ -1,7 +1,7 @@
 # GitHub Actions run index
 
 All experiment runs on the fork `codingnoobno1/BOMHort` as of 2026-12-07
-20:56 UTC, from the GitHub REST API (runs, attempts, jobs, artifacts). Job
+21:45 UTC, from the GitHub REST API (runs, attempts, jobs, artifacts). Job
 summaries were read in the browser by the documentation author. Artifact
 contents were **not** downloaded or inspected. Historical results are kept
 per attempt; a newer run does not replace an older one.
@@ -15,11 +15,13 @@ experiment runs and are not listed.
 |---|---|---|---|---|---|---|---|
 | R1 | exp-dependency-intel | [47843041040](https://github.com/codingnoobno1/BOMHort/actions/runs/47843041040) / 1 | [`27a771c`](https://github.com/codingnoobno1/BOMHort/commit/27a771caf664b7909ed555837c5acf794e21fa44) | exp01 | 14:32:06 → 15:03:11 | success | air-gap 83/83 |
 | R2 | exp-dependency-intel | [47851221517](https://github.com/codingnoobno1/BOMHort/actions/runs/47851221517) / 1 | [`6bce529`](https://github.com/codingnoobno1/BOMHort/commit/6bce5290ded00cc9a855579d38d1a8d0d4d71471) | exp01 | 15:12:39 → 15:49:35 | success | air-gap 83/83 |
+| R3 | exp-dependency-intel | [47919370219](https://github.com/codingnoobno1/BOMHort/actions/runs/47919370219) / 1 | [`aebfd60`](https://github.com/codingnoobno1/BOMHort/commit/aebfd601033e93bed609910ad15cf60ae35719a0) | exp01 | 21:08:06 → — | **in progress** at 21:52 UTC | air-gap job succeeded; E1-E6 job running, no results used |
 | S1 | exp-security-intel | [47882296855](https://github.com/codingnoobno1/BOMHort/actions/runs/47882296855/attempts/1) / 1 | [`f0f390d`](https://github.com/codingnoobno1/BOMHort/commit/f0f390d2d7714b4804a8d690cac94169ef0321b8) | exp02-security-intel | 17:44:04 → 17:57:16 | success | 40 pass / 2 fail |
 | S2 | exp-security-intel | [47882296855](https://github.com/codingnoobno1/BOMHort/actions/runs/47882296855/attempts/2) / 2 (manual re-run) | `f0f390d` | exp02-security-intel | 19:06:40 → 19:19:28 | success | 40 pass / 2 fail |
 | S3 | exp-security-intel | [47914343201](https://github.com/codingnoobno1/BOMHort/actions/runs/47914343201) / 1 | [`a24a430`](https://github.com/codingnoobno1/BOMHort/commit/a24a430a562e56d6bc6d6f038da44597eebf7c9c) | exp02-security-intel | 20:41:42 → 20:55:49 | success | 40 pass / 2 fail |
+| S4 | exp-security-intel | [47922156059](https://github.com/codingnoobno1/BOMHort/actions/runs/47922156059) / 1 | [`592e52a`](https://github.com/codingnoobno1/BOMHort/commit/592e52a7b22743925c95d299b95e61cfd67ef782) | exp02-security-intel | 21:22:32 → 21:38:14 | success | 40 pass / 2 fail; stale-cache reproduction test passes (gap demonstrated) |
 
-Failed controls in S1, S2, S3: `stale_cache` and `bomhort_api` (unknown SBOM
+Failed controls in S1, S2, S3, S4: `stale_cache` and `bomhort_api` (unknown SBOM
 id → 200). See [CACHE_FRESHNESS](../findings/CACHE_FRESHNESS.md),
 [NONEXISTENT_SBOM_API](../findings/NONEXISTENT_SBOM_API.md).
 
@@ -40,6 +42,9 @@ id → 200). See [CACHE_FRESHNESS](../findings/CACHE_FRESHNESS.md),
 | S3 | E8 / E9 / E10 | 20:41:44 → 20:43:05 / 20:47:29 / 20:46:18 | success |
 | S3 | E11-E13 stack | 20:47:31 → 20:55:38 | success |
 | S3 | Report | 20:55:40 → 20:55:48 | success |
+| S4 | E8 / E9 / E10 | 21:22:34 → 21:24:21 / 21:29:50 / 21:23:35 | success |
+| S4 | E11-E13 stack | 21:29:52 → 21:38:01 | success |
+| S4 | Report | 21:38:04 → 21:38:13 | success |
 
 ## Artifacts
 
@@ -60,6 +65,11 @@ id → 200). See [CACHE_FRESHNESS](../findings/CACHE_FRESHNESS.md),
 | S3 | e10-sast | 9,076 | sha256:4d81b49ffc3e239173ff24a579f3ed765af5e6aac4ec44910ab2d7c352fbdf98 | 2027-03-07 |
 | S3 | e11-e13-stack | ≈3.82 MB | sha256:3aba599b0f60c16c9e8692f1b5d5a9ff2dd5072450bb596d76b876c9375d87c6 | 2027-03-07 |
 | S3 | security-intel-report | ≈202 KB | sha256:4bb9876019782bc846513655a014540ae15107321c6a215dd72abdd3243f7ba1 | 2027-03-07 |
+| S4 | e8-runtime | 5,153,333 | sha256:2ff6722268c1baeb86eb9dc364fcb3d6cd32e0f1e40261d0299557b54787f460 | 2027-03-07 |
+| S4 | e9-frontend (incl. raw registry responses) | 2,385,759 | sha256:621e96dc7097aa8472a626ccb40ef90758825effe1f60d467abbbff4bfe75041 | 2027-03-07 |
+| S4 | e10-sast | 9,354 | sha256:530e2c053937a069cf15bff25d7c6f10417a19f3b16fa2597578828a05541c6c | 2027-03-07 |
+| S4 | e11-e13-stack | 4,011,658 | sha256:a52c5fbfcda8b051a673817dd0a23c04ac2cb0d0dadefb7fecc68bf743c0139a | 2027-03-07 |
+| S4 | security-intel-report | 222,227 | sha256:13e46d8aaceba53726aad7a760a09cc8b050c18849c4c35abe59180cf7b8abb1 | 2027-03-07 |
 
 Attempt 1 of run 47882296855 showed these digests on its page before the
 re-run: security-intel-report `7cd36212…`, e8-runtime `32662f10…`,
@@ -77,18 +87,21 @@ Its job summary remains readable at the attempt URL.
 | E6 checked | 882 | 1,708 | larger sample |
 | E6 disagreements | 3 (Go module deprecation) | 0 | sample / native check scope |
 
-## S1 vs S2 vs S3 (phase 2)
+## S1 vs S2 vs S3 vs S4 (phase 2)
 
-All E8, E9, E10, E12 and E13 values are identical across the three, except:
+All E8, E9, E10, E12 and E13 values are identical across the four, except (see also the note below the table):
 
-| Measure | S1 | S2 | S3 |
-|---|---|---|---|
-| ZAP UI CSP `unsafe-inline` instances | 2 | 2 | 4 |
-| ZAP API CORS instances | 5 | 4 | 5 |
-| API ready / queue drained (s) | 145 / 362 | 123 / 338 | 159 / 376 |
-| E8 image size (node 16, bytes) | 67,117,623 | 67,117,623 | 67,117,624 |
-| `image_digest` values in E12 | differ per run (fixture images rebuilt) | | |
-| gosec version reported | `dev` | `dev` | `v2.30.0` |
-| E10 table format | rule+CWE combined | combined | separate columns |
-| E9 lifecycle label | `no_lifecycle_evidence` (counted as a category) | same | `no_lifecycle_source` (not counted) |
-| setup-go cache warning | yes | yes | no annotation shown |
+| Measure | S1 | S2 | S3 | S4 |
+|---|---|---|---|---|
+| ZAP UI CSP `unsafe-inline` instances | 2 | 2 | 4 | 2 |
+| ZAP API CORS instances | 5 | 4 | 5 | 3 |
+| API ready / queue drained (s) | 145 / 362 | 123 / 338 | 159 / 376 | 152 / 369 |
+| E8 image size (node 16, bytes) | 67,117,623 | 67,117,623 | 67,117,624 | not printed |
+| `image_digest` values in E12 | differ per run (fixture images rebuilt) | | | |
+| gosec version reported | `dev` | `dev` | `v2.30.0` | `v2.30.0` |
+| E10 table format | rule+CWE combined | combined | separate columns | separate columns |
+| E9 lifecycle label | `no_lifecycle_evidence` (counted as a category) | same | `no_lifecycle_source` (not counted) | `no_lifecycle_source` |
+| setup-go cache warning | yes | yes | no annotation shown | no annotation shown |
+
+
+S4 also shows Bandit 8 instead of 5 findings because the commit added experiment scripts; all other E8, E9, E10, E12 and E13 values match S1-S3.

@@ -13,6 +13,20 @@ writes a cache file claiming deps.dev's default version of `left-pad` is
 `0.0.1`, then calls the pilot's `http()`. The pilot returns the planted
 answer with no indication of its age.
 
+**Minimal reproduction:**
+[`test_stale_cache.py`](https://github.com/codingnoobno1/BOMHort/blob/592e52a7b22743925c95d299b95e61cfd67ef782/hack/experiments/security-intel/test_stale_cache.py)
+plants a cache file dated 2020 that says left-pad's latest version is
+`0.0.1`, then shows that the pilot serves it with no `fetched_at` or stale
+marker, and that the classifier consequently reports an install of `1.3.0`
+as `current` (`ahead_of_default`). It needs no network and passes while the
+gap exists (run [47922156059](https://github.com/codingnoobno1/BOMHort/actions/runs/47922156059):
+`Ran 1 test … OK`; also run locally). It should be inverted once a freshness
+policy exists.
+
+```bash
+EXP_PILOT=hack/experiments/dependency-intel/pilot.py python3 -I hack/experiments/security-intel/test_stale_cache.py -v
+```
+
 **Scope of the failure:** this is the experiment's own cache
 ([`pilot.py` `http()`](../../pilot.py)), not BOMHort's production cache. The
 control was designed to fail, to document the gap before a production design

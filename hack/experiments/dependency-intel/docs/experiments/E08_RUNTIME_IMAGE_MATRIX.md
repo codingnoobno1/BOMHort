@@ -21,7 +21,7 @@ Generators differ in whether the runtime binary appears as a component.
 |---|---|
 | Commit | [`f0f390d`](https://github.com/codingnoobno1/BOMHort/tree/f0f390d2d7714b4804a8d690cac94169ef0321b8/hack/experiments/security-intel) |
 | Branch | `exp02-security-intel` |
-| CI run | [47882296855](https://github.com/codingnoobno1/BOMHort/actions/runs/47882296855) attempt 1 (17:44–17:45 UTC) and attempt 2 (19:06–19:08 UTC), 2026-12-07 |
+| CI run | [47882296855](https://github.com/codingnoobno1/BOMHort/actions/runs/47882296855) attempt 1 (17:44–17:45 UTC) and attempt 2 (19:06–19:08 UTC); [47914343201](https://github.com/codingnoobno1/BOMHort/actions/runs/47914343201) (`a24a430`); [47922156059](https://github.com/codingnoobno1/BOMHort/actions/runs/47922156059) (`592e52a`, identity variants), 2026-12-07 |
 | Runner | Ubuntu 26.04.1 LTS, Docker 29.4.2 |
 | Tools | Trivy 0.77.0, Syft 1.57.2 (SHA-256 verified downloads) |
 | Lifecycle sources | `nodejs/Release` schedule.json; endoflife.date |
@@ -55,19 +55,28 @@ These are multi-arch index digests resolved on 2026-12-07.
 
 ### Runtime identity sources investigated
 
-| Source | Checked by E8? |
-|---|---|
-| PURL | yes |
-| Component name | yes |
-| CPE | **no** |
-| SBOM properties (e.g. generator-specific `properties[]`) | **no** |
-| Image metadata (labels, `ENV NODE_VERSION`) | **no** |
-| Generator-specific representation (e.g. Trivy's language-package target) | **no** |
+Runs on `f0f390d`/`a24a430` checked name and PURL only. Run
+[47922156059](https://github.com/codingnoobno1/BOMHort/actions/runs/47922156059)
+(commit [`592e52a`](https://github.com/codingnoobno1/BOMHort/commit/592e52a7b22743925c95d299b95e61cfd67ef782))
+added [`runtime_identity.py`](https://github.com/codingnoobno1/BOMHort/blob/592e52a7b22743925c95d299b95e61cfd67ef782/hack/experiments/security-intel/runtime_identity.py),
+which searches every JSON value of each document for the exact version
+string, and three generator variants per image: Trivy JSON with
+`--list-all-pkgs`, Trivy CycloneDX with `--detection-priority comprehensive`,
+and Syft CycloneDX with `SYFT_FILE_METADATA_SELECTION=none`.
 
-"Trivy: runtime absent" therefore means "no component with a matching name
-or PURL", not "Trivy has no trace of Node.js". The Trivy vulnerability
-report lists a `lang-pkgs:node-pkg` target (npm's bundled packages), which
-is not the runtime binary.
+| Source | Syft CDX | Syft SPDX | Trivy CDX / SPDX (default) | Trivy CDX `comprehensive` | Trivy JSON `--list-all-pkgs` |
+|---|---|---|---|---|---|
+| PURL | yes | yes (`externalRefs`) | no | no | no |
+| Component name + version | yes | yes (`versionInfo`) | no | no | no |
+| CPE | yes (`cpe`) | in `externalRefs` | no | no | no |
+| SBOM properties | no | no | no | no | — |
+| Version string anywhere in the document | yes | yes | **absent** | **absent** | only `Metadata.ImageConfig.config.Env[]` and `history[].created_by` |
+| Image metadata `ENV NODE_VERSION` (docker inspect) | 16.20.2 / 18.20.8 / 22.23.5 / 24.23.0 — outside every SBOM | | | | |
+
+Same result for all four images. Trivy's SBOM output carries no trace of the
+runtime version under either detection priority; its JSON report sees it
+only as image configuration (the `ENV` line), not as a package. The
+`lang-pkgs:node-pkg` target is npm's bundled packages, not the runtime.
 
 ## Positive and negative controls
 E13 (both attempts, all pass): Node 16 and 18 `eol`, 22 and 24 `supported`
@@ -109,17 +118,35 @@ These counts cover Debian packages and npm's bundled packages
 Node.js itself, and the images differ in Debian point release (12.1 vs
 12.15), which also affects the counts.
 
+Attribution measured in run 47922156059 (Trivy DB updated
+2026-12-07T13:03:22Z), raw findings, not triaged:
+
+| Major | Debian packages | npm bundled packages | Node.js runtime | Total |
+|---|---:|---:|---:|---:|
+| 16 | 385 | 67 | 0 | 452 |
+| 18 | 327 | 54 | 0 | 381 |
+| 22 | 247 | 49 | 0 | 296 |
+| 24 | 247 | 26 | 0 | 273 |
+
+"0 for the runtime" does not mean the runtime has no CVEs: Trivy does not
+identify the runtime binary as a package (identity table above), so runtime
+CVEs are neither counted nor ruled out.
+
 ## Failed controls
 None.
 
 ## Interpretation
 An EOL decision for the runtime is only possible when the SBOM names it.
-With default settings Syft does, Trivy (by name/PURL) does not. #510 needs a
-"runtime not in SBOM" state rather than silently showing no EOL.
+Syft does (PURL, name, CPE); Trivy's SBOMs do not, under either detection
+priority, and the only Trivy-side evidence is the image `ENV`, which BOMHort
+does not ingest. BOMHort has no lifecycle evaluation today; given a Trivy
+SBOM, a future evaluator would have nothing to match, so #510 needs an
+explicit `runtime_not_in_sbom` state rather than silently showing no EOL.
 
 ## Limitations
-- CPE, properties and image metadata not examined.
-- One runtime (Node.js), one OS family, default generator settings.
+- One runtime (Node.js), one OS family; two Trivy and one Syft variant tested.
+- Whether other Trivy options (or a newer version) emit the runtime was not
+  exhausted.
 - Vulnerability counts depend on the Trivy DB date.
 
 ## Proposed production contribution

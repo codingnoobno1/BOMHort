@@ -1,60 +1,546 @@
 {
-  "schema": "bomhort-dependency-intel-manifest/1",
-  "generated": "2026-12-07",
-  "repository": "https://github.com/codingnoobro1/BOMHort",
-  "note": "Experiment evidence only. Values are copied from CI job summaries; artifacts were not downloaded. status: ci_summary | source | not_verified | pending.",
-  "commits": {
-    "production_base": "6bce5290ded00cc9a855579d38d1a8d0d4d71471",
-    "upstream_equivalent": "82e3301",
-    "exp01_run1": "27a771caf664b7909ed555837c5acf794e21fa44",
-    "exp01_run2": "6bce5290ded00cc9a855579d38d1a8d0d4d71471",
-    "exp02_phase2": "f0f390d2d7714b4804a8d690cac94169ef0321b8",
-    "exp02_report_fix": "a24a430a562e56d6bc6d6f038da44597eebf7c9c"
+ "schema": "bomhort-dependency-intel-manifest/1",
+ "generated": "2026-12-07",
+ "repository": "https://github.com/codingnoobno1/BOMHort",
+ "note": "Experiment evidence only. Values are copied from CI job summaries; artifacts were not downloaded. status: ci_summary | source | not_verified | pending.",
+ "commits": {
+  "production_base": "6bce5290ded00cc9a855579d38d1a8d0d4d71471",
+  "upstream_equivalent": "82e3301",
+  "exp01_run1": "27a771caf664b7909ed555837c5acf794e21fa44",
+  "exp01_run2": "6bce5290ded00cc9a855579d38d1a8d0d4d71471",
+  "exp02_phase2": "f0f390d2d7714b4804a8d690cac94169ef0321b8",
+  "exp02_report_fix": "a24a430a562e56d6bc6d6f038da44597eebf7c9c",
+  "exp02_evidence": "592e52a7b22743925c95d299b95e61cfd67ef782",
+  "exp01_docs": "aebfd601033e93bed609910ad15cf60ae35719a0"
+ },
+ "runs": [
+  {
+   "id": "R1",
+   "workflow": "exp-dependency-intel",
+   "run_id": 47843041040,
+   "attempt": 1,
+   "commit": "27a771caf664b7909ed555837c5acf794e21fa44",
+   "branch": "exp01",
+   "started": "2026-12-07T14:32:06Z",
+   "completed": "2026-12-07T15:03:11Z",
+   "conclusion": "success",
+   "artifacts": [
+    {
+     "name": "exp01-live-results",
+     "digest": "sha256:a4ecddae783b5fb7b7188cd456a77a1014ab85574ddc8878d67a1933df82aead",
+     "expires": "2027-01-06"
+    },
+    {
+     "name": "exp01-airgap-results",
+     "digest": "sha256:8f20f5eeb61b6e351f3ee0afab3122e452b7860cd863a235b4eda85d937c9a3b",
+     "expires": "2027-01-06"
+    }
+   ]
   },
-  "runs": [
-    {"id": "R1", "workflow": "exp-dependency-intel", "run_id": 47843041040, "attempt": 1, "commit": "27a771caf664b7909ed555837c5acf794e21fa44", "branch": "exp01", "started": "2026-12-07T14:32:06Z", "completed": "2026-12-07T15:03:11Z", "conclusion": "success",
-     "artifacts": [{"name": "exp01-live-results", "digest": "sha256:a4ecddae783b5fb7b7188cd456a77a1014ab85574ddc8878d67a1933df82aead", "expires": "2027-01-06"}, {"name": "exp01-airgap-results", "digest": "sha256:8f20f5eeb61b6e351f3ee0afab3122e452b7860cd863a235b4eda85d937c9a3b", "expires": "2027-01-06"}]},
-    {"id": "R2", "workflow": "exp-dependency-intel", "run_id": 47851221517, "attempt": 1, "commit": "6bce5290ded00cc9a855579d38d1a8d0d4d71471", "branch": "exp01", "started": "2026-12-07T15:12:39Z", "completed": "2026-12-07T15:49:35Z", "conclusion": "success",
-     "artifacts": [{"name": "exp01-live-results", "digest": "sha256:9bd308cede5fe19cd8566c3a76f1856a4070b13842eef14e8a0422bee34b5da4", "expires": "2027-01-06"}, {"name": "exp01-airgap-results", "digest": "sha256:a855b200d777f03c1874e33e8bda8cddcdc2b65ede13d9f989b9911e79256ee6", "expires": "2027-01-06"}]},
-    {"id": "S1", "workflow": "exp-security-intel", "run_id": 47882296855, "attempt": 1, "commit": "f0f390d2d7714b4804a8d690cac94169ef0321b8", "branch": "exp02-security-intel", "started": "2026-12-07T17:44:04Z", "completed": "2026-12-07T17:57:16Z", "conclusion": "success", "controls": {"pass": 40, "fail": 2, "not_run": 0},
-     "artifacts": "superseded by attempt 2 in the artifacts API"},
-    {"id": "S2", "workflow": "exp-security-intel", "run_id": 47882296855, "attempt": 2, "commit": "f0f390d2d7714b4804a8d690cac94169ef0321b8", "branch": "exp02-security-intel", "started": "2026-12-07T19:06:40Z", "completed": "2026-12-07T19:19:28Z", "conclusion": "success", "controls": {"pass": 40, "fail": 2, "not_run": 0},
-     "artifacts": [{"name": "e8-runtime", "digest": "sha256:6031a4d498d915e0a15f2447b48f0ff57d9a285ec8fff97faa5771db7a07d7a8"}, {"name": "e9-frontend", "digest": "sha256:4c74a07d555ce4965b44e541e57d3046ff0c0d26012b2309052fa0fb752c9157"}, {"name": "e10-sast", "digest": "sha256:393536d5329e290680c1174a10fd95c6b54dc7847a60f11ce28fd3a04f20f3cf"}, {"name": "e11-e13-stack", "digest": "sha256:5f21850c50c345aa320031ae29a3f29d31549549dbc69b9ac617614f1fab4999"}, {"name": "security-intel-report", "digest": "sha256:2953f766c7aeca6e13a077cd76b02fb98590e62ca507b187553784d4662db9ab"}], "artifacts_expire": "2027-03-07"},
-    {"id": "S3", "workflow": "exp-security-intel", "run_id": 47914343201, "attempt": 1, "commit": "a24a430a562e56d6bc6d6f038da44597eebf7c9c", "branch": "exp02-security-intel", "started": "2026-12-07T20:41:42Z", "completed": "2026-12-07T20:55:49Z", "conclusion": "success", "controls": {"pass": 40, "fail": 2, "not_run": 0},
-     "artifacts": [{"name": "e8-runtime", "digest": "sha256:618b5fa05e1669470054820fa9b670d8761836e41aaf857dea47b2c95328eca4"}, {"name": "e9-frontend", "digest": "sha256:b3f408da052a6a300ab467105b35dd430c6be93f53d5c1ef36d60b7635916236"}, {"name": "e10-sast", "digest": "sha256:4d81b49ffc3e239173ff24a579f3ed765af5e6aac4ec44910ab2d7c352fbdf98"}, {"name": "e11-e13-stack", "digest": "sha256:3aba599b0f60c16c9e8692f1b5d5a9ff2dd5072450bb596d76b876c9375d87c6"}, {"name": "security-intel-report", "digest": "sha256:4bb9876019782bc846513655a014540ae15107321c6a215dd72abdd3243f7ba1"}], "artifacts_expire": "2027-03-07"}
-  ],
-  "experiments": [
-    {"id": "E1", "doc": "../experiments/E01_SBOM_CORPUS.md", "issues": [509], "runs": ["R1", "R2"], "status": "ci_summary",
-     "results": {"sboms": 12, "component_entries": 9598, "unique_purls": 4973, "exact_version": 4721, "reaches_getpackage_today": 248}},
-    {"id": "E2", "doc": "../experiments/E02_VERSION_DISTANCE.md", "issues": [509], "runs": ["R2"], "status": "ci_summary",
-     "results": {"definite_answer": {"npm": [2556, 2627], "cargo": [654, 767], "golang": [955, 1146], "pypi": [109, 159], "maven": [10, 35], "nuget": [12, 73]}}},
-    {"id": "E3", "doc": "../experiments/E03_GO_MAJOR_VERSION.md", "issues": [509], "runs": ["R2"], "status": "ci_summary",
-     "results": {"modules_probed": 845, "newer_major_module": 49, "stable_newer_major_module": 33}},
-    {"id": "E4", "doc": "../experiments/E04_PUBLICATION_METADATA.md", "issues": [529, 516], "runs": ["R1", "R2"], "status": "ci_summary",
-     "results": {"requested": 4489, "answered": 4383, "published_at": 4381, "deprecated": 40},
-     "not_verified": ["690 npm provenance records", "40 PyPI attestation records", "4,379 of 4,487 with publishedAt"]},
-    {"id": "E5", "doc": "../experiments/E05_END_OF_LIFE.md", "issues": [510], "runs": ["R2"], "status": "ci_summary",
-     "results": {"unique_purls": 4973, "matched": 28, "eol": 5, "supported": 9, "no_cycle": 14}},
-    {"id": "E6", "doc": "../experiments/E06_REGISTRY_STATUS.md", "issues": [529], "runs": ["R1", "R2", "S1", "S2", "S3"], "status": "ci_summary",
-     "results": {"r2_checked": 1708, "r2_disagreements": 0, "r1_go_disagreements": 3, "control_cases": 12, "control_checks": 24, "controls_pass": 24, "ui_versions_checked": 403}},
-    {"id": "E7", "doc": "../experiments/E07_DIGEST_CONSISTENCY.md", "issues": [516, 529], "runs": ["S1", "S2", "S3"], "status": "ci_summary",
-     "results": {"ui_verified": 402, "ui_total": 402, "tamper_detected": true, "npm_attested_depsdev_none": 2},
-     "pending": ["five-repository hash corpus (3,894 component entries reported locally)"]},
-    {"id": "OFFLINE", "doc": "../experiments/OFFLINE_REGRESSION.md", "issues": [509, 510, 529, 516], "runs": ["R1", "R2"], "status": "ci_summary",
-     "results": {"lookups": 83, "not_evaluated": 83}},
-    {"id": "E8", "doc": "../experiments/E08_RUNTIME_IMAGE_MATRIX.md", "issues": [510], "runs": ["S1", "S2", "S3"], "status": "ci_summary",
-     "results": {"images_built": 4, "syft_runtime_exact_sboms": 8, "trivy_runtime_exact_sboms": 0, "eol_majors": ["16", "18"]}},
-    {"id": "E9", "doc": "../experiments/E09_FRONTEND_SECURITY_INTELLIGENCE.md", "issues": [509, 529, 516], "runs": ["S1", "S2", "S3"], "status": "ci_summary",
-     "results": {"installed": 402, "direct": 18, "vulnerable": 0, "current": 191, "patch": 41, "minor": 117, "major": 53, "behind": 211, "behind_share": 0.5249}},
-    {"id": "E10", "doc": "../experiments/E10_STATIC_ANALYSIS.md", "issues": [], "runs": ["S1", "S2", "S3"], "status": "ci_summary",
-     "results": {"gosec": 57, "bandit": 5, "semgrep": 0}},
-    {"id": "E11", "doc": "../experiments/E11_DYNAMIC_ANALYSIS.md", "issues": [], "runs": ["S1", "S2", "S3"], "status": "ci_summary"},
-    {"id": "E12", "doc": "../experiments/E12_BOMHORT_API_INTEGRATION.md", "issues": [509, 510, 529, 516], "runs": ["S1", "S2", "S3"], "status": "ci_summary",
-     "results": {"sboms": 17, "component_records": 17625, "installed_version_missing": 12723},
-     "not_verified": ["cause of missing versions (file records)"]}
-  ],
-  "failed_controls": [
-    {"name": "stale_cache", "doc": "../findings/CACHE_FRESHNESS.md", "runs": ["S1", "S2", "S3"]},
-    {"name": "bomhort_api unknown SBOM id", "doc": "../findings/NONEXISTENT_SBOM_API.md", "runs": ["S1", "S2", "S3"]}
-  ]
+  {
+   "id": "R2",
+   "workflow": "exp-dependency-intel",
+   "run_id": 47851221517,
+   "attempt": 1,
+   "commit": "6bce5290ded00cc9a855579d38d1a8d0d4d71471",
+   "branch": "exp01",
+   "started": "2026-12-07T15:12:39Z",
+   "completed": "2026-12-07T15:49:35Z",
+   "conclusion": "success",
+   "artifacts": [
+    {
+     "name": "exp01-live-results",
+     "digest": "sha256:9bd308cede5fe19cd8566c3a76f1856a4070b13842eef14e8a0422bee34b5da4",
+     "expires": "2027-01-06"
+    },
+    {
+     "name": "exp01-airgap-results",
+     "digest": "sha256:a855b200d777f03c1874e33e8bda8cddcdc2b65ede13d9f989b9911e79256ee6",
+     "expires": "2027-01-06"
+    }
+   ]
+  },
+  {
+   "id": "R3",
+   "workflow": "exp-dependency-intel",
+   "run_id": 47919370219,
+   "attempt": 1,
+   "commit": "aebfd601033e93bed609910ad15cf60ae35719a0",
+   "branch": "exp01",
+   "started": "2026-12-07T21:08:06Z",
+   "completed": null,
+   "conclusion": null,
+   "status": "in_progress",
+   "observed": "2026-12-07T21:52:19Z"
+  },
+  {
+   "id": "S1",
+   "workflow": "exp-security-intel",
+   "run_id": 47882296855,
+   "attempt": 1,
+   "commit": "f0f390d2d7714b4804a8d690cac94169ef0321b8",
+   "branch": "exp02-security-intel",
+   "started": "2026-12-07T17:44:04Z",
+   "completed": "2026-12-07T17:57:16Z",
+   "conclusion": "success",
+   "controls": {
+    "pass": 40,
+    "fail": 2,
+    "not_run": 0
+   },
+   "artifacts": "superseded by attempt 2 in the artifacts API"
+  },
+  {
+   "id": "S2",
+   "workflow": "exp-security-intel",
+   "run_id": 47882296855,
+   "attempt": 2,
+   "commit": "f0f390d2d7714b4804a8d690cac94169ef0321b8",
+   "branch": "exp02-security-intel",
+   "started": "2026-12-07T19:06:40Z",
+   "completed": "2026-12-07T19:19:28Z",
+   "conclusion": "success",
+   "controls": {
+    "pass": 40,
+    "fail": 2,
+    "not_run": 0
+   },
+   "artifacts": [
+    {
+     "name": "e8-runtime",
+     "digest": "sha256:6031a4d498d915e0a15f2447b48f0ff57d9a285ec8fff97faa5771db7a07d7a8"
+    },
+    {
+     "name": "e9-frontend",
+     "digest": "sha256:4c74a07d555ce4965b44e541e57d3046ff0c0d26012b2309052fa0fb752c9157"
+    },
+    {
+     "name": "e10-sast",
+     "digest": "sha256:393536d5329e290680c1174a10fd95c6b54dc7847a60f11ce28fd3a04f20f3cf"
+    },
+    {
+     "name": "e11-e13-stack",
+     "digest": "sha256:5f21850c50c345aa320031ae29a3f29d31549549dbc69b9ac617614f1fab4999"
+    },
+    {
+     "name": "security-intel-report",
+     "digest": "sha256:2953f766c7aeca6e13a077cd76b02fb98590e62ca507b187553784d4662db9ab"
+    }
+   ],
+   "artifacts_expire": "2027-03-07"
+  },
+  {
+   "id": "S3",
+   "workflow": "exp-security-intel",
+   "run_id": 47914343201,
+   "attempt": 1,
+   "commit": "a24a430a562e56d6bc6d6f038da44597eebf7c9c",
+   "branch": "exp02-security-intel",
+   "started": "2026-12-07T20:41:42Z",
+   "completed": "2026-12-07T20:55:49Z",
+   "conclusion": "success",
+   "controls": {
+    "pass": 40,
+    "fail": 2,
+    "not_run": 0
+   },
+   "artifacts": [
+    {
+     "name": "e8-runtime",
+     "digest": "sha256:618b5fa05e1669470054820fa9b670d8761836e41aaf857dea47b2c95328eca4"
+    },
+    {
+     "name": "e9-frontend",
+     "digest": "sha256:b3f408da052a6a300ab467105b35dd430c6be93f53d5c1ef36d60b7635916236"
+    },
+    {
+     "name": "e10-sast",
+     "digest": "sha256:4d81b49ffc3e239173ff24a579f3ed765af5e6aac4ec44910ab2d7c352fbdf98"
+    },
+    {
+     "name": "e11-e13-stack",
+     "digest": "sha256:3aba599b0f60c16c9e8692f1b5d5a9ff2dd5072450bb596d76b876c9375d87c6"
+    },
+    {
+     "name": "security-intel-report",
+     "digest": "sha256:4bb9876019782bc846513655a014540ae15107321c6a215dd72abdd3243f7ba1"
+    }
+   ],
+   "artifacts_expire": "2027-03-07"
+  },
+  {
+   "id": "S4",
+   "workflow": "exp-security-intel",
+   "run_id": 47922156059,
+   "attempt": 1,
+   "commit": "592e52a7b22743925c95d299b95e61cfd67ef782",
+   "branch": "exp02-security-intel",
+   "started": "2026-12-07T21:22:32Z",
+   "completed": "2026-12-07T21:38:14Z",
+   "conclusion": "success",
+   "controls": {
+    "pass": 40,
+    "fail": 2,
+    "not_run": 0
+   },
+   "trivy_db_updated": "2026-12-07T13:03:22Z",
+   "artifacts": [
+    {
+     "name": "e8-runtime",
+     "digest": "sha256:2ff6722268c1baeb86eb9dc364fcb3d6cd32e0f1e40261d0299557b54787f460"
+    },
+    {
+     "name": "e9-frontend",
+     "digest": "sha256:621e96dc7097aa8472a626ccb40ef90758825effe1f60d467abbbff4bfe75041"
+    },
+    {
+     "name": "e10-sast",
+     "digest": "sha256:530e2c053937a069cf15bff25d7c6f10417a19f3b16fa2597578828a05541c6c"
+    },
+    {
+     "name": "e11-e13-stack",
+     "digest": "sha256:a52c5fbfcda8b051a673817dd0a23c04ac2cb0d0dadefb7fecc68bf743c0139a"
+    },
+    {
+     "name": "security-intel-report",
+     "digest": "sha256:13e46d8aaceba53726aad7a760a09cc8b050c18849c4c35abe59180cf7b8abb1"
+    }
+   ],
+   "artifacts_expire": "2027-03-07"
+  }
+ ],
+ "experiments": [
+  {
+   "id": "E1",
+   "doc": "../experiments/E01_SBOM_CORPUS.md",
+   "issues": [
+    509
+   ],
+   "runs": [
+    "R1",
+    "R2"
+   ],
+   "status": "ci_summary",
+   "results": {
+    "sboms": 12,
+    "component_entries": 9598,
+    "unique_purls": 4973,
+    "exact_version": 4721,
+    "reaches_getpackage_today": 248
+   }
+  },
+  {
+   "id": "E2",
+   "doc": "../experiments/E02_VERSION_DISTANCE.md",
+   "issues": [
+    509
+   ],
+   "runs": [
+    "R2"
+   ],
+   "status": "ci_summary",
+   "results": {
+    "definite_answer": {
+     "npm": [
+      2556,
+      2627
+     ],
+     "cargo": [
+      654,
+      767
+     ],
+     "golang": [
+      955,
+      1146
+     ],
+     "pypi": [
+      109,
+      159
+     ],
+     "maven": [
+      10,
+      35
+     ],
+     "nuget": [
+      12,
+      73
+     ]
+    }
+   }
+  },
+  {
+   "id": "E3",
+   "doc": "../experiments/E03_GO_MAJOR_VERSION.md",
+   "issues": [
+    509
+   ],
+   "runs": [
+    "R2"
+   ],
+   "status": "ci_summary",
+   "results": {
+    "modules_probed": 845,
+    "newer_major_module": 49,
+    "stable_newer_major_module": 33
+   }
+  },
+  {
+   "id": "E4",
+   "doc": "../experiments/E04_PUBLICATION_METADATA.md",
+   "issues": [
+    529,
+    516
+   ],
+   "runs": [
+    "R1",
+    "R2"
+   ],
+   "status": "ci_summary",
+   "results": {
+    "requested": 4489,
+    "answered": 4383,
+    "published_at": 4381,
+    "deprecated": 40
+   },
+   "not_verified": [
+    "690 npm provenance records",
+    "40 PyPI attestation records",
+    "4,379 of 4,487 with publishedAt"
+   ]
+  },
+  {
+   "id": "E5",
+   "doc": "../experiments/E05_END_OF_LIFE.md",
+   "issues": [
+    510
+   ],
+   "runs": [
+    "R2"
+   ],
+   "status": "ci_summary",
+   "results": {
+    "unique_purls": 4973,
+    "matched": 28,
+    "eol": 5,
+    "supported": 9,
+    "no_cycle": 14
+   }
+  },
+  {
+   "id": "E6",
+   "doc": "../experiments/E06_REGISTRY_STATUS.md",
+   "issues": [
+    529
+   ],
+   "runs": [
+    "R1",
+    "R2",
+    "S1",
+    "S2",
+    "S3",
+    "S4"
+   ],
+   "status": "ci_summary",
+   "results": {
+    "r2_checked": 1708,
+    "r2_disagreements": 0,
+    "r1_go_disagreements": 3,
+    "control_cases": 12,
+    "control_checks": 24,
+    "controls_pass": 24,
+    "ui_versions_checked": 403
+   }
+  },
+  {
+   "id": "E7",
+   "doc": "../experiments/E07_DIGEST_CONSISTENCY.md",
+   "issues": [
+    516,
+    529
+   ],
+   "runs": [
+    "S1",
+    "S2",
+    "S3",
+    "S4"
+   ],
+   "status": "ci_summary",
+   "results": {
+    "ui_verified": 402,
+    "ui_total": 402,
+    "tamper_detected": true,
+    "npm_attested_depsdev_none": 2,
+    "independent_sha512_match": 402,
+    "npm_audit_signatures_verified": 285,
+    "npm_audit_attestations_verified": 132
+   },
+   "pending": [
+    "five-repository hash corpus (3,894 component entries reported locally)"
+   ],
+   "open": [
+    "132 verified attestations vs 220 with attestation metadata"
+   ]
+  },
+  {
+   "id": "OFFLINE",
+   "doc": "../experiments/OFFLINE_REGRESSION.md",
+   "issues": [
+    509,
+    510,
+    529,
+    516
+   ],
+   "runs": [
+    "R1",
+    "R2"
+   ],
+   "status": "ci_summary",
+   "results": {
+    "lookups": 83,
+    "not_evaluated": 83
+   }
+  },
+  {
+   "id": "E8",
+   "doc": "../experiments/E08_RUNTIME_IMAGE_MATRIX.md",
+   "issues": [
+    510
+   ],
+   "runs": [
+    "S1",
+    "S2",
+    "S3",
+    "S4"
+   ],
+   "status": "ci_summary",
+   "results": {
+    "images_built": 4,
+    "syft_runtime_exact_sboms": 8,
+    "trivy_runtime_exact_sboms": 0,
+    "eol_majors": [
+     "16",
+     "18"
+    ],
+    "trivy_sboms_with_version_string": 0,
+    "syft_cdx_records_without_file_cataloguing_node16": 305,
+    "vulns_attributed_to_runtime": 0
+   }
+  },
+  {
+   "id": "E9",
+   "doc": "../experiments/E09_FRONTEND_SECURITY_INTELLIGENCE.md",
+   "issues": [
+    509,
+    529,
+    516
+   ],
+   "runs": [
+    "S1",
+    "S2",
+    "S3",
+    "S4"
+   ],
+   "status": "ci_summary",
+   "results": {
+    "installed": 402,
+    "direct": 18,
+    "vulnerable": 0,
+    "current": 191,
+    "patch": 41,
+    "minor": 117,
+    "major": 53,
+    "behind": 211,
+    "behind_share": 0.5249,
+    "registry_confirms_behind": 211,
+    "latest_dist_tag_ne_latest_stable": 2,
+    "caret_compatible_update": 134,
+    "npm_outdated_default_entries": 14,
+    "npm_outdated_all_entries": 468
+   }
+  },
+  {
+   "id": "E10",
+   "doc": "../experiments/E10_STATIC_ANALYSIS.md",
+   "issues": [],
+   "runs": [
+    "S1",
+    "S2",
+    "S3",
+    "S4"
+   ],
+   "status": "ci_summary",
+   "results": {
+    "gosec": 57,
+    "bandit": 5,
+    "semgrep": 0,
+    "bandit_at_592e52a": 8
+   }
+  },
+  {
+   "id": "E11",
+   "doc": "../experiments/E11_DYNAMIC_ANALYSIS.md",
+   "issues": [],
+   "runs": [
+    "S1",
+    "S2",
+    "S3",
+    "S4"
+   ],
+   "status": "ci_summary"
+  },
+  {
+   "id": "E12",
+   "doc": "../experiments/E12_BOMHORT_API_INTEGRATION.md",
+   "issues": [
+    509,
+    510,
+    529,
+    516
+   ],
+   "runs": [
+    "S1",
+    "S2",
+    "S3",
+    "S4"
+   ],
+   "status": "ci_summary",
+   "results": {
+    "sboms": 17,
+    "component_records": 17625,
+    "installed_version_missing": 12723,
+    "package_records": 4894,
+    "package_records_with_version": 4890,
+    "file_records_no_purl": 12731,
+    "unique_package_identities": 1135
+   }
+  }
+ ],
+ "failed_controls": [
+  {
+   "name": "stale_cache",
+   "doc": "../findings/CACHE_FRESHNESS.md",
+   "runs": [
+    "S1",
+    "S2",
+    "S3",
+    "S4"
+   ]
+  },
+  {
+   "name": "bomhort_api unknown SBOM id",
+   "doc": "../findings/NONEXISTENT_SBOM_API.md",
+   "runs": [
+    "S1",
+    "S2",
+    "S3",
+    "S4"
+   ],
+   "routes": {
+    "vulnerabilities": 200,
+    "licenses": 200,
+    "dependencies": 404,
+    "detail": 404
+   }
+  }
+ ]
 }

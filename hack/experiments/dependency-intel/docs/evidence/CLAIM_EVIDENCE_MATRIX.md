@@ -7,9 +7,9 @@ Verification status:
 - **Not verified:** reported earlier, no supporting evidence inspected.
 - **Pending:** the experiment has not run in CI.
 
-Run links: R1 = [47843041040](https://github.com/codingnoobro1/BOMHort/actions/runs/47843041040) (`27a771c`),
-R2 = [47851221517](https://github.com/codingnoobro1/BOMHort/actions/runs/47851221517) (`6bce529`),
-S1/S2 = [47882296855](https://github.com/codingnoobro1/BOMHort/actions/runs/47882296855) attempt 1/2 (`f0f390d`).
+Run links: R1 = [47843041040](https://github.com/codingnoobno1/BOMHort/actions/runs/47843041040) (`27a771c`),
+R2 = [47851221517](https://github.com/codingnoobno1/BOMHort/actions/runs/47851221517) (`6bce529`),
+S1/S2 = [47882296855](https://github.com/codingnoobno1/BOMHort/actions/runs/47882296855) attempt 1/2 (`f0f390d`), S3 = [47914343201](https://github.com/codingnoobno1/BOMHort/actions/runs/47914343201) (`a24a430`), S4 = [47922156059](https://github.com/codingnoobno1/BOMHort/actions/runs/47922156059) (`592e52a`).
 Artifacts are not inspected unless stated; summary values are what the run printed.
 
 | Claim | Exp. | Numerator | Denominator | Source commit | CI run | Artifact / path | Status | Limitation |
@@ -46,19 +46,32 @@ Artifacts are not inspected unless stated; summary values are what the run print
 | UI packages minor or patch behind | E9 | 158 | 402 packages | f0f390d | S1, S2 | e9-frontend | CI-verified (summary) | — |
 | UI publication-status comparisons | E9/E6 | 403 | 403 versions | f0f390d | S1, S2 | e9-frontend | CI-verified (summary) | 403 vs 402 not broken down |
 | UI deprecated packages | E9 | 0 | 402 | f0f390d | S1, S2 | e9-frontend | CI-verified (summary) | — |
-| `npm outdated` covers direct deps only | E9 | — | — | f0f390d | — | run_frontend.sh | Source-verified (no `--all`) | — |
+| `npm outdated` default reports 14 entries, `--all` 468 (170 without installed version) | E9 | 14 / 468 | 402 installed | 592e52a | S4 | e9-frontend `npm-outdated*.json` | CI-verified (summary); corrects the earlier "direct only" wording, which described the default invocation | entries not matched one by one |
 | gosec findings (H 8, M 18, L 31) | E10 | 57 | — | f0f390d | S1, S2 | e10-sast | CI-verified (summary) | unreviewed |
-| Bandit / Semgrep findings | E10 | 5 / 0 | — | f0f390d | S1, S2 | e10-sast | CI-verified (summary) | Bandit on experiment scripts |
+| Bandit / Semgrep findings | E10 | 5 / 0 (8 / 0 at 592e52a) | — | f0f390d, 592e52a | S1-S4 | e10-sast | CI-verified (summary) | Bandit scans experiment scripts only; new scripts added 3 |
 | Leading rules G104 23, G304 12, G115 8 | E10 | — | 57 | f0f390d | S1, S2 | e10-sast | CI-verified (summary) | — |
 | ZAP API CORS instances | E11 | 5 / 4 / 5 | — | f0f390d, a24a430 | S1 / S2 / S3 | e11-e13-stack | CI-verified (summary) | differs between runs |
 | gosec version v2.30.0 | E10 | — | — | a24a430 | S3 | — | CI-verified (summary) | earlier runs printed `dev` |
 | Phase 2 results reproduce on a third run | E8–E13 | — | — | a24a430 | S3 | all S3 artifacts | CI-verified (summary) | ZAP instance counts vary |
 | SBOMs ingested / component records | E12 | 17 / 17,625 | — | f0f390d | S1, S2 | e11-e13-stack | CI-verified (summary) | includes non-package records |
-| Records without version | E12 | 12,723 | 17,625 | f0f390d | S1, S2 | e11-e13-stack | CI-verified (summary); cause **not verified** | likely file records |
+| Records without version are file records | E12 | 12,731 no-PURL (12,719 Syft CDX `type: file`) | 17,625 records | 592e52a | S4 | e11-e13-stack, e8-runtime `sbom_inventory.csv` | CI-verified (summary) + source-verified (cyclonedx/parser.go:349) | — |
 | No API field for latest/distance/lifecycle/publication/provenance | E12 | 0 keys | all responses | f0f390d | S1, S2 | e11-e13-stack | CI-verified (summary) + source-verified | tested endpoints only |
 | `image_digest` is image-level | E12 | — | — | 6bce529 | — | migration 032 | Source-verified | — |
 | Controls passing | E13 | 40 | 42 | f0f390d | S1, S2 | security-intel-report | CI-verified (summary) | — |
 | Stale cache served unflagged | E13 | — | — | f0f390d | S1, S2 | security-intel-report | CI-verified (summary) | pilot cache, not production |
-| Unknown SBOM id → 200 on `/vulnerabilities` | E13 | — | — | f0f390d / 6bce529 | S1, S2 | e11-e13-stack | CI-verified (summary) + source-verified | body not inspected |
-| `/dependencies`, `/detail` return 404 for unknown id | — | — | — | 6bce529 | — | main.go:388, 409 | Source-verified, not tested | — |
+| Unknown SBOM id → 200 on `/vulnerabilities` | E13 | — | — | f0f390d … 592e52a | S1-S4 | e11-e13-stack | CI-verified (summary) + source-verified; body `[]` shown in S4 summary | — |
+| `/dependencies`, `/detail` return 404 for unknown id; `/vulnerabilities`, `/licenses` return 200 `[]` | E12/E13 | — | 4 routes | 592e52a / 6bce529 | S4 | e11-e13-stack `raw/control-unknown-sbom.json` | CI-verified (summary) + source-verified | — |
 | Production cache ignores `fetched_at` on load | — | — | — | 6bce529 | — | queries_registry_cache.go:10 | Source-verified | — |
+| Package records with a version | E12 | 4,890 | 4,894 package records (99.92%) | 592e52a | S4 | e11-e13-stack `signals.csv` | CI-verified (summary) | — |
+| Package records with a license | E12 | 4,854 | 4,894 package records (99.18%) | 592e52a | S4 | same | CI-verified (summary) | — |
+| Unique package identities | E12 | 1,135 | — | 592e52a | S4 | same | CI-verified (summary) | — |
+| Syft CDX without file cataloguing | E8 | 305 | 3,507 default (node 16) | 592e52a | S4 | e8-runtime `sbom-variants/` | CI-verified (summary) | default config compared with one variant |
+| Trivy SBOMs carry the Node.js version nowhere (default and comprehensive) | E8 | 0 | 16 documents | 592e52a | S4 | e8-runtime `identity.json` | CI-verified (summary) | Trivy 0.77.0 only |
+| Image vulnerabilities attributed to the Node.js runtime | E8 | 0 | 452 / 381 / 296 / 273 per image | 592e52a | S4 | e8-runtime `vuln_attribution.csv` | CI-verified (summary) | runtime not identified by Trivy, so not ruled out |
+| Behind per deps.dev confirmed by npm registry, same class | E9 | 211 | 211 | 592e52a | S4 | e9-frontend `registry_validation.csv` | CI-verified (summary) + local run | — |
+| `latest` dist-tag ≠ highest stable | E9 | 2 | 402 | 592e52a | S4 | same | CI-verified (summary) | — |
+| Minor/patch-behind with update inside `^installed` | E9 | 134 | 158 | 592e52a | S4 | same | CI-verified (summary) | caret semantics, not declared ranges |
+| Tarball SHA-512 computed independently matches lockfile and registry | E7/E9 | 402 | 402 tarballs | 592e52a | S4 | same | CI-verified (summary) | lockfile hashes come from the registry |
+| `npm audit signatures`: verified signatures / attestations | E7/E9 | 285 / 132 | audited count not extracted | 592e52a | S4 | e9-frontend `npm-audit-signatures.txt` | CI-verified (summary) | 132 vs 220 available **not explained** |
+| Stale-metadata reproduction test passes (gap present) | E13 | 1 | 1 test | 592e52a | S4 | e9-frontend `test_stale_cache.log` | CI-verified (summary) + local run | pilot cache only |
+| Trivy DB timestamp for E8/E9 counts | E8/E9 | 2026-12-07T13:03:22Z | — | 592e52a | S4 | `trivy-version.json` | CI-verified (summary) | earlier runs did not record it |

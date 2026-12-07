@@ -39,10 +39,10 @@ flowchart LR
 | Route | Handler | Unknown SBOM id |
 |---|---|---|
 | `GET /api/v1/sboms` | [`main.go:232`](https://github.com/codingnoobno1/BOMHort/blob/6bce5290ded00cc9a855579d38d1a8d0d4d71471/backend/cmd/api-gateway/main.go#L232) | n/a |
-| `GET /api/v1/sboms/{id}/dependencies` | [`main.go:388`](https://github.com/codingnoobno1/BOMHort/blob/6bce5290ded00cc9a855579d38d1a8d0d4d71471/backend/cmd/api-gateway/main.go#L388) | 404 via `clickhouse.ErrSBOMNotFound` (source reading, not tested in CI) |
-| `GET /api/v1/sboms/{id}/detail` | [`main.go:409`](https://github.com/codingnoobno1/BOMHort/blob/6bce5290ded00cc9a855579d38d1a8d0d4d71471/backend/cmd/api-gateway/main.go#L409) | 404 via `clickhouse.ErrSBOMNotFound` (source reading, not tested in CI) |
-| `GET /api/v1/sboms/{id}/vulnerabilities` | [`vuln_filter.go:237`](https://github.com/codingnoobno1/BOMHort/blob/6bce5290ded00cc9a855579d38d1a8d0d4d71471/backend/cmd/api-gateway/vuln_filter.go#L237) | 200 with `[]` (observed in CI, E12) |
-| `GET /api/v1/sboms/{id}/licenses` | `main.go:485` | not tested |
+| `GET /api/v1/sboms/{id}/dependencies` | [`main.go:388`](https://github.com/codingnoobno1/BOMHort/blob/6bce5290ded00cc9a855579d38d1a8d0d4d71471/backend/cmd/api-gateway/main.go#L388) | 404 `{"error":"SBOM not found"}` via `clickhouse.ErrSBOMNotFound` (source; observed in CI run 47922156059) |
+| `GET /api/v1/sboms/{id}/detail` | [`main.go:409`](https://github.com/codingnoobno1/BOMHort/blob/6bce5290ded00cc9a855579d38d1a8d0d4d71471/backend/cmd/api-gateway/main.go#L409) | 404 `{"error":"SBOM not found"}` (source; observed in CI run 47922156059) |
+| `GET /api/v1/sboms/{id}/vulnerabilities` | [`vuln_filter.go:237`](https://github.com/codingnoobno1/BOMHort/blob/6bce5290ded00cc9a855579d38d1a8d0d4d71471/backend/cmd/api-gateway/vuln_filter.go#L237) | 200 with `[]` (observed in all four phase 2 runs) |
+| `GET /api/v1/sboms/{id}/licenses` | [`main.go:485`](https://github.com/codingnoobno1/BOMHort/blob/6bce5290ded00cc9a855579d38d1a8d0d4d71471/backend/cmd/api-gateway/main.go#L485-L498) | 200 with `[]` (no existence check; observed in CI run 47922156059) |
 
 ## Where new intelligence would attach
 

@@ -10,8 +10,9 @@
 3. **Controls with known answers.** Positive and negative controls (E13 and
    the tamper control in E7) show the checks can return both answers.
 4. **No downloaded package code runs.** `npm ci --ignore-scripts`; runtime
-   containers run only `node --version` with `--network none`; package
-   tarballs are never fetched for E7 (hashes come from registry metadata).
+   containers run only `node --version` with `--network none`;
+   the pilot's E7 uses registry metadata; from `592e52a` an independent check
+   downloads tarballs and hashes their bytes only (never extracted or run).
 5. **Pinned inputs where possible, recorded where not.** Actions by commit
    SHA, base images by digest, scanner binaries by version and SHA-256.
    Registry and advisory data cannot be pinned and are valid for the run date.

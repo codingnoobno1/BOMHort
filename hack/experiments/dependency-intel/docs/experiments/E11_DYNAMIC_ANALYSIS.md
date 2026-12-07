@@ -54,7 +54,7 @@ bash hack/experiments/security-intel/run_stack.sh
 ## Results
 
 UI (`http://localhost:8090`), attempts 1 and 2 of run 47882296855 (run
-[47914343201](https://github.com/codingnoobro1/BOMHort/actions/runs/47914343201)
+[47914343201](https://github.com/codingnoobno1/BOMHort/actions/runs/47914343201)
 on `a24a430` differed only where noted):
 
 | Risk (confidence) | Alert | Plugin | Instances |
@@ -71,12 +71,12 @@ on `a24a430` differed only where noted):
 
 API (`http://localhost:8080/api/v1/sboms`):
 
-| Risk (confidence) | Alert | Plugin | Attempt 1 | Attempt 2 | Run 47914343201 |
-|---|---|---|---:|---:|---:|
-| Medium (Medium) | Cross-Domain Misconfiguration (CORS) | 10098 | 5 | 4 | 5 |
-| Informational | Storable and cacheable content | 10049 | 5 | 5 | 5 |
+| Risk (confidence) | Alert | Plugin | Attempt 1 | Attempt 2 | Run 47914343201 | Run 47922156059 |
+|---|---|---|---:|---:|---:|---:|
+| Medium (Medium) | Cross-Domain Misconfiguration (CORS) | 10098 | 5 | 4 | 5 | 3 |
+| Informational | Storable and cacheable content | 10049 | 5 | 5 | 5 | 5 |
 
-Instance counts vary between runs (CORS 5/4/5, CSP 2/2/4); the spider's
+Instance counts vary between runs (CORS 5/4/5/3, CSP 2/2/4/2; the last value is run 47922156059); the spider's
 route discovery is time-bounded and not deterministic. The alert types are
 the same in all three runs.
 

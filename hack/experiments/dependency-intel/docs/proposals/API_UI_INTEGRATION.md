@@ -34,8 +34,8 @@ proposal. Optional signals (#529, #516) appear only if those goals are
 accepted.
 
 ## Explicit-state requirements
-- Unknown SBOM id → 404 on every `/sboms/{id}/…` route (pending maintainer
-  answer, [NONEXISTENT_SBOM_API](../findings/NONEXISTENT_SBOM_API.md)).
+- Unknown SBOM id → 404 on every `/sboms/{id}/…` route; today `/vulnerabilities`
+  and `/licenses` return 200 `[]` (pending maintainer answer, [NONEXISTENT_SBOM_API](../findings/NONEXISTENT_SBOM_API.md)).
 - `not_evaluated` and `stale` visible in the UI, never rendered as a green
   "up to date".
 
