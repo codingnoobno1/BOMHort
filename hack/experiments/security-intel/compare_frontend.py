@@ -61,7 +61,7 @@ for r in (trivy or {}).get("Results") or []:
     for l in r.get("Licenses") or []:
         trivy_lic[l.get("PkgName")] = l.get("Name")
 
-# npm outdated (direct dependencies only, by design of npm).
+# npm outdated, default invocation (coverage measured against --all in the report).
 outdated = load(os.path.join(d, "npm-outdated.json"), None)
 outdated_state = "ok" if isinstance(outdated, dict) else "unavailable"
 npm_latest = {}

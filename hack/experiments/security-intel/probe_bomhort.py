@@ -72,7 +72,8 @@ for s in sbom_list:
                      "components": len(nodes), "vuln_findings": len(items(vulns)),
                      "image_digest": (detail or {}).get("image_digest", "")})
     for n in nodes:
-        r = {"sbom": src, "name": n.get("name"), "version": n.get("version"), "purl": n.get("purl")}
+        r = {"sbom": src, "name": n.get("name"), "version": n.get("version"), "purl": n.get("purl"),
+             "record_kind": "package_with_purl" if n.get("purl") else "no_purl"}
         r["installed_version"] = "available" if n.get("version") else "missing"
         if st_v != 200:
             r["known_vulnerabilities"] = "failed_lookup"
@@ -91,16 +92,41 @@ for r in rows:
         r[sig] = "unsupported" if not hint_keys[sig] else "needs_manual_review"
 
 # Negative control: a well-formed but unknown SBOM id must be a failed lookup (404), not "no findings".
-neg_status, _ = get("/api/v1/sboms/00000000-0000-4000-8000-000000000000/vulnerabilities", "control-unknown-sbom.json")
+# Full request/response evidence (status, content type, raw body) for every per-SBOM route.
+UNKNOWN = "00000000-0000-4000-8000-000000000000"
+
+
+def evidence(route, sid=UNKNOWN):
+    url = f"{api}/api/v1/sboms/{sid}/{route}"
+    try:
+        with urllib.request.urlopen(url, timeout=60) as r:
+            status, ctype, body = r.status, r.headers.get("Content-Type", ""), r.read(65536)
+    except urllib.error.HTTPError as e:
+        status, ctype, body = e.code, e.headers.get("Content-Type", ""), e.read(65536)
+    except Exception as e:
+        status, ctype, body = type(e).__name__, "", b""
+    return {"request": f"GET /api/v1/sboms/{sid}/{route}", "status": status, "content_type": ctype,
+            "body": body.decode("utf-8", "replace")}
+
+
+unknown_sbom = {route: evidence(route) for route in ("vulnerabilities", "dependencies", "detail", "licenses")}
+# Contrast: the same route for an SBOM that exists and has no findings, if there is one.
+empty_known = next((s for s in per_sbom if s["vulns_http"] == 200 and s["vuln_findings"] == 0), None)
+if empty_known:
+    unknown_sbom["contrast_existing_sbom_without_findings"] = dict(
+        evidence("vulnerabilities", empty_known["sbom_id"]), source_file=empty_known["source_file"])
+json.dump(unknown_sbom, open(os.path.join(raw, "control-unknown-sbom.json"), "w"), indent=1)
+neg_status = unknown_sbom["vulnerabilities"]["status"]
 
 state = {sig: dict(Counter(r[sig] for r in rows)) for sig in SIGNALS}
 out = {"api": api, "sboms_http": st, "sboms": per_sbom, "components": len(rows), "signal_state": state,
        "keys_matching_signal_hints": hint_keys, "license_source": dict(Counter(r["license_source"] for r in rows)),
        "control_unknown_sbom_http": neg_status,
-       "control_unknown_sbom_ok": neg_status in (404, 400)}
+       "control_unknown_sbom_ok": neg_status in (404, 400),
+       "control_unknown_sbom_routes": {k: {"status": v["status"], "body": v["body"][:200]} for k, v in unknown_sbom.items()}}
 json.dump(out, open(os.path.join(d, "analysis.json"), "w"), indent=1)
 with open(os.path.join(d, "signals.csv"), "w", newline="", encoding="utf-8") as f:
-    cols = ["sbom", "name", "version", "purl"] + SIGNALS + ["license_source", "vuln_ids"]
+    cols = ["sbom", "name", "version", "purl", "record_kind"] + SIGNALS + ["license_source", "vuln_ids"]
     w = csv.DictWriter(f, fieldnames=cols); w.writeheader(); w.writerows(rows)
 print(json.dumps({k: v for k, v in out.items() if k != "sboms"}, indent=1))
 for s in per_sbom: print(s)

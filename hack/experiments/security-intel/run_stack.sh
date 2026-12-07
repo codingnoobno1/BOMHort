@@ -19,6 +19,9 @@ cp "$OUT"/frontend/sbom/*.json "$d/sboms/" 2>/dev/null
 cp "$OUT"/runtime/sbom/*.cdx.json "$d/sboms/" 2>/dev/null
 cp "$OUT"/runtime/sbom/*.spdx.json "$d/sboms/" 2>/dev/null
 ls "$d/sboms" > "$d/ingested-files.txt"
+# What each ingested document contains, before BOMHort sees it (normalisation baseline for E12).
+python3 -I "$here/sbom_inventory.py" "$d/sbom_inventory.csv" "$d"/sboms/*.json > /dev/null 2>&1 || true
+step started_at "$(date -u +%FT%TZ)"
 
 cd "$repo"
 sed -e 's/^SKIP_OSV=true/SKIP_OSV=false/' -e "s#^SBOM_SOURCE_DIR=.*#SBOM_SOURCE_DIR=$d/sboms#" -e 's/^SBOM_LIMIT=.*/SBOM_LIMIT=0/' .env.example > .env
@@ -53,6 +56,7 @@ for t in "ui http://localhost:8090" "api http://localhost:8080/api/v1/sboms"; do
 done
 docker image inspect -f '{{.Id}}' "$ZAP_IMAGE" > "$d/zap/zap-image-id.txt" 2>/dev/null
 
+step finished_at "$(date -u +%FT%TZ)"
 docker compose logs --no-color --tail=300 > "$d/compose-logs.txt" 2>&1
 docker compose down -v > /dev/null 2>&1
 rm -f .env

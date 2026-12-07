@@ -38,7 +38,7 @@ jobs:
       - name: Record environment
         run: |
           mkdir -p "$OUT/runtime"
-          { echo "commit=$GITHUB_SHA"; echo "runner=$(. /etc/os-release; echo $PRETTY_NAME)"; docker version --format 'docker={{.Server.Version}}'
+          { echo "commit=$GITHUB_SHA run_id=$GITHUB_RUN_ID attempt=$GITHUB_RUN_ATTEMPT recorded_at=$(date -u +%FT%TZ)"; echo "runner=$(. /etc/os-release; echo $PRETTY_NAME)"; docker version --format 'docker={{.Server.Version}}'
             trivy --version | head -1; syft version | grep -i '^version'; python3 --version; } > "$OUT/runtime/versions.txt" 2>&1
       - name: Build images and generate SBOMs
         run: bash $EXP/run_runtime.sh
@@ -65,16 +65,15 @@ jobs:
       - name: Record environment
         run: |
           mkdir -p "$OUT/frontend"
-          { echo "commit=$GITHUB_SHA"; echo "node=$(node --version)"; echo "npm=$(npm --version)"; trivy --version | head -1; python3 --version; } > "$OUT/frontend/versions.txt" 2>&1
+          { echo "commit=$GITHUB_SHA run_id=$GITHUB_RUN_ID attempt=$GITHUB_RUN_ATTEMPT recorded_at=$(date -u +%FT%TZ)"; echo "node=$(node --version)"; echo "npm=$(npm --version)"; trivy --version | head -1; python3 --version; } > "$OUT/frontend/versions.txt" 2>&1
       - name: npm audit / outdated / sbom, Trivy fs, E2/E4/E6/E7
         run: bash $EXP/run_frontend.sh
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: e9-frontend
-          path: |
-            out/frontend/
-            !out/frontend/pilot/raw/
+          # Raw registry responses (pilot cache) are kept as evidence.
+          path: out/frontend/
 
   sast:
     name: E10 source security (Bandit, Semgrep, gosec)
@@ -93,7 +92,7 @@ jobs:
       - name: Record environment
         run: |
           mkdir -p "$OUT/sast"
-          { echo "commit=$GITHUB_SHA"; go version; bandit --version | head -1; echo "semgrep=$(semgrep --version)"; go version -m "$(command -v gosec)" | awk '$1=="mod"{print "gosec=" $3}'; } > "$OUT/sast/versions.txt" 2>&1
+          { echo "commit=$GITHUB_SHA run_id=$GITHUB_RUN_ID attempt=$GITHUB_RUN_ATTEMPT recorded_at=$(date -u +%FT%TZ)"; go version; bandit --version | head -1; echo "semgrep=$(semgrep --version)"; go version -m "$(command -v gosec)" | awk '$1=="mod"{print "gosec=" $3}'; } > "$OUT/sast/versions.txt" 2>&1
       - name: Scan
         run: bash $EXP/run_sast.sh
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -125,7 +124,7 @@ jobs:
       - name: Record environment
         run: |
           mkdir -p "$OUT/stack"
-          { echo "commit=$GITHUB_SHA"; docker version --format 'docker={{.Server.Version}}'; docker compose version; } > "$OUT/stack/versions.txt" 2>&1
+          { echo "commit=$GITHUB_SHA run_id=$GITHUB_RUN_ID attempt=$GITHUB_RUN_ATTEMPT recorded_at=$(date -u +%FT%TZ)"; docker version --format 'docker={{.Server.Version}}'; docker compose version; } > "$OUT/stack/versions.txt" 2>&1
       - name: Start BOMHort, ingest generated SBOMs, probe API, ZAP baseline
         env:
           # License resolution asks GitHub; unauthenticated it stalls on the rate limit (same as ci.yml).
@@ -178,3 +177,4 @@ jobs:
             out/REPORT.md
             out/results.json
             out/*.csv
+            out/run.txt

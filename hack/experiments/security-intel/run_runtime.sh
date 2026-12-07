@@ -6,8 +6,9 @@
 set -uo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
 OUT="${OUT:?set OUT}"
-d="$OUT/runtime"; mkdir -p "$d/sbom"
+d="$OUT/runtime"; mkdir -p "$d/sbom" "$d/sbom-variants"
 : > "$d/meta.jsonl"
+echo "started_at=$(date -u +%FT%TZ)" > "$d/timestamps.txt"
 
 python3 -I -c 'import json,sys
 for r in json.load(open(sys.argv[1]))["runtimes"]: print(r["major"], r["version"], r["image"])' \
@@ -35,6 +36,17 @@ while read -r major version image; do
       syft scan -q "docker:$tag" -o "$([ "$fmt" = cyclonedx ] && echo cyclonedx-json || echo spdx-json)=$d/sbom/syft-node$major.$ext.json" 2>>"$d/build-$major.log" || echo "syft $fmt failed" >>"$d/build-$major.log"
     done
     trivy image --quiet --format json --scanners vuln --output "$d/trivy-vuln-node$major.json" "$tag" 2>>"$d/build-$major.log" || true
+    # Runtime identity investigation (#510): image metadata and alternative
+    # generator settings. Variants are analysed only, never ingested into BOMHort.
+    docker image inspect "$tag" > "$d/image-$major.json" 2>/dev/null || true
+    trivy image --quiet --format json --list-all-pkgs --output "$d/sbom-variants/trivy-allpkgs-node$major.trivy.json" "$tag" 2>>"$d/build-$major.log" \
+      && echo "trivy_list_all_pkgs=ok" >> "$d/variants-$major.txt" || echo "trivy_list_all_pkgs=failed" >> "$d/variants-$major.txt"
+    trivy image --quiet --format cyclonedx --detection-priority comprehensive --output "$d/sbom-variants/trivy-comprehensive-node$major.cdx.json" "$tag" 2>>"$d/build-$major.log" \
+      && echo "trivy_comprehensive=ok" >> "$d/variants-$major.txt" || echo "trivy_comprehensive=failed" >> "$d/variants-$major.txt"
+    # Syft file cataloguing switched off: tests whether the ~3,500 CycloneDX records are file entries.
+    SYFT_FILE_METADATA_SELECTION=none \
+      syft scan -q "docker:$tag" -o "cyclonedx-json=$d/sbom-variants/syft-nofiles-node$major.cdx.json" 2>>"$d/build-$major.log" \
+      && echo "syft_no_file_metadata=ok" >> "$d/variants-$major.txt" || echo "syft_no_file_metadata=failed" >> "$d/variants-$major.txt"
   fi
   python3 -I -c 'import json,sys; print(json.dumps(dict(zip(["major","expected_version","base_image","build","build_seconds","image_id","size_bytes","node_reported","os"], sys.argv[1:]))))' \
     "$major" "$version" "$image" "$build" "$secs" "$id" "$size" "$node" "$os" >> "$d/meta.jsonl"
@@ -42,3 +54,9 @@ while read -r major version image; do
 done
 
 python3 -I "$here/analyze_runtime.py" "$d"
+python3 -I "$here/sbom_inventory.py" "$d/sbom_inventory.csv" "$d"/sbom/*.json "$d"/sbom-variants/*.json
+python3 -I "$here/runtime_identity.py" "$d"
+# Scanner database timestamps (Trivy vulnerability DB used for the counts above).
+trivy version --format json > "$d/trivy-version.json" 2>/dev/null || true
+syft version -o json > "$d/syft-version.json" 2>/dev/null || true
+echo "finished_at=$(date -u +%FT%TZ)" >> "$d/timestamps.txt"
