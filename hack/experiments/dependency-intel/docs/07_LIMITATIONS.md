@@ -1,0 +1,46 @@
+# 07 Limitations and pending verification
+
+## Data and time
+- One day of data (2026-12-07). deps.dev, registries, endoflife.date, OSV
+  and the Trivy DB change daily.
+- The E1 corpus is fetched live from the GitHub dependency graph and is not
+  commit-pinned (4,971 vs 4,973 PURLs between runs).
+- `pilot.py` fixes "today" at 2026-12-07 for age figures.
+
+## Scope
+- E1–E6: one SBOM generator (GitHub dependency graph), 12 repositories.
+- E7: npm only; CI ran it on BOMHort's UI lockfile only. Lockfile hashes
+  come from the registry, so 402/402 shows feasibility, not prevalence.
+- E8: one runtime (Node.js), one OS family, default Syft/Trivy settings;
+  runtime identity checked by name and PURL only.
+- E9: one lockfile, maintained with Dependabot; not a population estimate.
+- E10/E11: raw, untriaged; passive DAST only.
+- E12: tested endpoints only (`/sboms`, `/dependencies`, `/vulnerabilities`,
+  `/detail`).
+
+## Method
+- Version distance uses a numeric (major, minor, patch) comparison and
+  deps.dev's default version as "latest"; no per-ecosystem comparators yet.
+- E6 samples with caps; positive cases in the live corpus are rare (5 of
+  1,708), so positive agreement rests mostly on 7 positive controls.
+- Scanner disagreements are not ground truth.
+
+## Evidence handling
+- Results come from CI **job summaries**. Artifacts (`signals.csv`, raw API
+  responses, per-finding CSVs) were not downloaded.
+- Attempt 1 of run 47882296855 no longer lists its artifacts; its summary
+  remains readable.
+
+## Pending or not verified
+
+| Item | State | What would resolve it |
+|---|---|---|
+| 690 npm provenance / 40 PyPI attestation records | not verified | Inspect `exp01-live-results` (R2) |
+| "4,379 of 4,487 with publishedAt" | contradicted by CI | Use R2 figures |
+| Five-repository E7 corpus (3,894 entries) | pending | Commit `fetch_hash_corpus.sh` on `exp01` and run CI |
+| Cause of 12,723 versionless records | not verified | Inspect `e11-e13-stack` `signals.csv` |
+| Body of the unknown-SBOM response | not inspected (code implies `[]`) | Inspect `raw/control-unknown-sbom.json` |
+| Trivy runtime identity via CPE/properties | not tested | Extend `analyze_runtime.py` |
+| Attested vs declared repository (E7) | computed, not reported | Inspect `e9-frontend` |
+| OCI/containerd/client-go/Sigstore/in-toto techniques | not inspected | Read before implementation |
+| Committed state of exp01 E6/E7 code | uncommitted on `exp01` | Commit with approval |

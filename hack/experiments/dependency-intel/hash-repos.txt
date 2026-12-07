@@ -1,0 +1,8 @@
+# E7 hash corpus: public repos with a root package-lock.json that `npm sbom
+# --package-lock-only` accepts (it refuses lockfiles with unmet peer ranges,
+# e.g. microsoft/TypeScript, nestjs/nest, socketio/socket.io on 2026-12-07).
+# BOMHort's own ui/ is added by fetch_hash_corpus.sh from the checkout.
+axios/axios
+node-red/node-red
+jquery/jquery
+webpack/webpack-dev-server
