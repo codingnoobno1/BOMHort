@@ -1,0 +1,14 @@
+# Fixed public corpus: GitHub dependency-graph SBOMs (SPDX 2.3), one repo per line.
+# Chosen to cover Go, npm, PyPI, Maven, Cargo and NuGet.
+seebom-labs/BOMHort
+prometheus/prometheus
+argoproj/argo-cd
+open-telemetry/opentelemetry-collector
+pallets/flask
+psf/requests
+django/django
+spring-projects/spring-petclinic
+BurntSushi/ripgrep
+tokio-rs/axum
+dotnet/eShop
+grafana/loki

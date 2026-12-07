@@ -1,0 +1,97 @@
+# Experiment only (branch exp01 of a personal fork); not intended for upstream.
+# Measures how far deps.dev / endoflife.date get on a fixed public SBOM corpus
+# for #509 (latest version), #510 (end of life) and #529 (publication status).
+name: exp-dependency-intel
+
+on:
+  push:
+    branches: [exp01]
+    paths:
+      - 'hack/experiments/dependency-intel/**'
+      - '.github/workflows/exp-dependency-intel.yml'
+  workflow_dispatch:
+    inputs:
+      crosscheck:
+        description: 'Run E6 (crates.io / PyPI / npm / Go proxy vs deps.dev isDeprecated)'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  live:
+    name: E1-E6 live on GitHub SBOM corpus
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      EXP_DIR: ${{ github.workspace }}/exp
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Fetch corpus
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash hack/experiments/dependency-intel/fetch_corpus.sh
+      - name: Run pilot
+        env:
+          SKIP: ${{ github.event_name == 'workflow_dispatch' && !inputs.crosscheck && '--skip-crosscheck' || '' }}
+        shell: bash
+        run: |
+          mkdir -p "$EXP_DIR/results"
+          python3 -I hack/experiments/dependency-intel/pilot.py --corpus=corpus-github $SKIP \
+            | tee "$EXP_DIR/results/run.log"
+      - name: Summary
+        if: always()
+        run: |
+          python3 -I hack/experiments/dependency-intel/report.py live_corpus-github >/dev/null || true
+          cat "$EXP_DIR/results/REPORT-data.md" >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: exp01-live-results
+          path: |
+            exp/results/
+            exp/corpus-github/
+          retention-days: 30
+
+  airgap:
+    name: Air-gapped simulation (deps.dev unreachable)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      EXP_DIR: ${{ github.workspace }}/exp
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Use the repository's SBOM fixtures as corpus
+        run: |
+          mkdir -p "$EXP_DIR/corpus" "$EXP_DIR/results"
+          git ls-files '*.cdx.json' '*.spdx.json' '*.spdx3.json' | while read -r f; do
+            cp "$f" "$EXP_DIR/corpus/$(echo "$f" | tr '/' '_')"
+          done
+          ls "$EXP_DIR/corpus" | wc -l
+      - name: Run pilot with deps.dev pointed at a closed port
+        shell: bash
+        run: python3 -I hack/experiments/dependency-intel/pilot.py --corpus=corpus --offline-sim --skip-crosscheck | tee "$EXP_DIR/results/run.log"
+      - name: Assert no failed lookup is reported as current
+        run: |
+          python3 -I - <<'EOF'
+          import json, os, sys
+          d = json.load(open(os.path.join(os.environ["EXP_DIR"], "results", "pilot_offline_sim_corpus.json")))
+          by = d["E2_distance"]["by_type"]
+          bad = {t: c for t, c in by.items() if set(c) - {"not_evaluated"}}
+          total = sum(sum(c.values()) for c in by.values())
+          print(f"lookups: {total}, classified other than not_evaluated: {bad or 'none'}")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as s:
+              s.write(f"### Air-gapped simulation\n\n{total} lookups, all not_evaluated: {not bad}\n\nHTTP: {d['http']}\n")
+          sys.exit(1 if bad else 0)
+          EOF
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: exp01-airgap-results
+          path: exp/results/
+          retention-days: 30
