@@ -24,7 +24,7 @@ def tables(name):
     for t, c in d["E2_distance"]["unknown_reasons"].items():
         L.append(f"- {t}: " + ", ".join(f"{k} {v}" for k, v in sorted(c.items(), key=lambda kv: -kv[1])))
     g = d["E3_go_major_blindspot"]
-    L += ["", f"### E3 Go major-version blind spot", "", f"Go modules probed for a `/v(N+1)` module: {g['modules_checked']}; with a newer major module on deps.dev: **{g['with_newer_major_module']}**", ""]
+    L += ["", f"### E3 Go major-version blind spot", "", f"Go modules probed for a `/v(N+1)` module: {g['modules_checked']}; with a newer major module on deps.dev: **{g['with_newer_major_module']}**, of which a stable release: **{g.get('with_stable_newer_major','?')}**", ""]
     for e in g["examples"][:10]:
         L.append(f"- `{e['module']}` → `{e['newer_major_module']}` (default {e['its_default']}); distance against its own path: {e['pkg_default_class']}")
     p = d["E4_publication_status"]
@@ -38,9 +38,9 @@ def tables(name):
           f"Unique PURLs: {e5['unique_purls']}; unmatched: {e5.get('unmatched',0)}; matched via hand map: {e5.get('matched_map',0)}; via endoflife.date PURL identifier: {e5.get('matched_purl_identifier',0)}; "
           f"cycle EOL: **{e5.get('cycle_eol',0)}**, supported: {e5.get('cycle_supported',0)}, no matching cycle: {e5.get('cycle_no_cycle',0)}", ""]
     for m in e5["matches"]:
-        L.append(f"- `{m['purl']}` → {m['product']} {m['cycle']} : {m['state']}" + (f" since {m['eol_from']}" if m.get("eol_from") else ""))
+        L.append(f"- `{m['purl']}` → {m['product']} {m['cycle']} : {m['state']}" + (f" (eol {m['eol_from']})" if m.get("eol_from") else ""))
     for m in e5["os_from_distro_qualifier"]:
-        L.append(f"- distro `{m['distro_qualifier']}` → {m['product']} {m['cycle']} : {m['state']}" + (f" since {m['eol_from']}" if m.get("eol_from") else ""))
+        L.append(f"- distro `{m['distro_qualifier']}` → {m['product']} {m['cycle']} : {m['state']}" + (f" (eol {m['eol_from']})" if m.get("eol_from") else ""))
     if "E6_registry_crosscheck" in d:
         L += ["", "### E6 Registry-native status vs deps.dev isDeprecated", "",
               "| check | versions checked | native flagged & deps.dev deprecated | native flagged, deps.dev not | native clean, deps.dev deprecated | both clean | native not evaluated |", "|---|---:|---:|---:|---:|---:|---:|"]
@@ -56,4 +56,5 @@ def tables(name):
 if __name__ == "__main__":
     out = "\n\n".join(tables(n) for n in sys.argv[1:])
     open(os.path.join(R, "REPORT-data.md"), "w", encoding="utf-8").write(out)
+    sys.stdout.reconfigure(encoding="utf-8")
     print(out)

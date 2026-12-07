@@ -196,6 +196,25 @@ def eol_state(rel):
     if rel.get("isEol"): return "eol"
     return "supported"
 
+def versionbatch(keys):
+    """All versionbatch responses for keys, following nextPageToken.
+    Returns (responses, number of keys whose page failed = not evaluated)."""
+    resps, failed = [], 0
+    for i in range(0, len(keys), 500):
+        chunk, token, got = keys[i:i + 500], "", 0
+        for _ in range(len(chunk)):
+            body = {"requests": chunk}
+            if token: body["pageToken"] = token
+            st, b = http("POST", f"{DEPSDEV}/v3alpha/versionbatch", body)
+            if st != 200 or not b:
+                failed += len(chunk) - got; break
+            page = b.get("responses", [])
+            resps += page; got += len(page)
+            nxt = b.get("nextPageToken", "")
+            if not nxt or nxt == token: break
+            token = nxt
+    return resps, failed
+
 # ---------------------------------------------------------------- E6
 def goesc(m):
     return "".join("!" + c.lower() if c.isupper() else c for c in m)
@@ -222,9 +241,7 @@ def retracted(modfile, ver):
 def crosscheck(keys, out):
     """Compare registry-native yanked/retracted/deprecated with deps.dev isDeprecated."""
     dd = {}
-    for i in range(0, len(keys), 500):
-        st, body = http("POST", f"{DEPSDEV}/v3alpha/versionbatch", {"requests": keys[i:i + 500]})
-        for r in (body or {}).get("responses", []) if st == 200 else []:
+    for r in versionbatch(keys)[0]:
             k = r["request"]["versionKey"]
             if r.get("version"): dd[(k["system"], k["name"], k["version"])] = bool(r["version"].get("isDeprecated"))
     res = {}
@@ -357,9 +374,12 @@ def main():
         st, body = http("GET", pkg_url("GO", cand))
         if st == 200:
             d = next((v["versionKey"]["version"] for v in body.get("versions", []) if v.get("isDefault")), None)
+            dv, _ = vparse(d)
             go_next.append({"module": n, "newer_major_module": cand, "its_default": d,
+                            "stable": bool(dv and not dv[1] and not (d or "").count("-")),
                             "pkg_default_class": next((x["class"] for x in detail if x["purl"].startswith(f"pkg:golang/{n}@")), None)})
-    out["E3_go_major_blindspot"] = {"modules_checked": checked, "with_newer_major_module": len(go_next), "examples": go_next[:15]}
+    out["E3_go_major_blindspot"] = {"modules_checked": checked, "with_newer_major_module": len(go_next),
+                                     "with_stable_newer_major": sum(g["stable"] for g in go_next), "examples": go_next}
 
     # E4 #529 publication status via versionbatch ----------------------
     keys = []
@@ -370,11 +390,10 @@ def main():
                 keys.append({"versionKey": {"system": sysname, "name": n, "version": v}})
     seen = set(); keys = [k for k in keys if not (json.dumps(k, sort_keys=True) in seen or seen.add(json.dumps(k, sort_keys=True)))]
     e4 = Counter(); dep_list = []; ages = []
-    for i in range(0, len(keys), 500):
-        st, body = http("POST", f"{DEPSDEV}/v3alpha/versionbatch", {"requests": keys[i:i + 500]})
-        if st != 200:
-            e4["batch_not_evaluated"] += len(keys[i:i + 500]); continue
-        for r in body.get("responses", []):
+    resps, failed = versionbatch(keys)
+    if failed: e4["batch_not_evaluated"] += failed
+    if True:
+        for r in resps:
             v = r.get("version")
             if not v: e4["version_unknown_to_depsdev"] += 1; continue
             e4["answered"] += 1
