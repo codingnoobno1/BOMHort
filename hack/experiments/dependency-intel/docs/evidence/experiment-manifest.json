@@ -68,12 +68,72 @@
    "commit": "aebfd601033e93bed609910ad15cf60ae35719a0",
    "branch": "exp01",
    "started": "2026-12-07T21:08:06Z",
-   "completed": null,
-   "conclusion": null,
-   "status": "in_progress",
-   "observed": "2026-12-07T21:52:19Z",
-   "readable": false,
-   "note": "Fork returns 404 since 2026-12-08; result cannot be read."
+   "completed": "2026-12-07T22:16:27Z",
+   "conclusion": "success",
+   "status": "completed",
+   "observed": "2026-12-09T17:35:00Z",
+   "readable": true,
+   "note": "Conclusion and artifacts read from the API; result values not read.",
+   "artifacts": [
+    {
+     "name": "exp01-live-results",
+     "digest": "sha256:6f5c7e0e55c260dbc451210efdad923989498dce144f3b193db769b164a53ca6",
+     "expires": "2027-01-06"
+    },
+    {
+     "name": "exp01-airgap-results",
+     "digest": "sha256:a296a331316be2be6957acfa95e650aac1eda4a66bc9c3c79f7ad4918e8fea9b",
+     "expires": "2027-01-06"
+    }
+   ]
+  },
+  {
+   "id": "R4",
+   "workflow": "exp-dependency-intel",
+   "run_id": 47928102088,
+   "attempt": 1,
+   "commit": "627bfaed4b83d1e29db286a4c6575803da43546a",
+   "branch": "exp01",
+   "started": "2026-12-07T21:54:15Z",
+   "completed": "2026-12-07T23:02:06Z",
+   "conclusion": "success",
+   "note": "Result values not read.",
+   "artifacts": [
+    {
+     "name": "exp01-live-results",
+     "digest": "sha256:4d22a520f5b312f0ceee9c8e5e9284bff6ea109d7d168f0157bd09b80a4dcc10",
+     "expires": "2027-01-06"
+    },
+    {
+     "name": "exp01-airgap-results",
+     "digest": "sha256:de11b61fd11bfa4ae4f97fd2c587a3568ba81eb23f2719170501fa91922142a0",
+     "expires": "2027-01-06"
+    }
+   ]
+  },
+  {
+   "id": "R5",
+   "workflow": "exp-dependency-intel",
+   "run_id": 48274081453,
+   "attempt": 1,
+   "commit": "4af7a421cac4027f8f188dbe8b4fea2cf8b0b14c",
+   "branch": "exp01",
+   "started": "2026-12-09T09:45:42Z",
+   "completed": "2026-12-09T10:54:56Z",
+   "conclusion": "success",
+   "note": "Result values not read.",
+   "artifacts": [
+    {
+     "name": "exp01-live-results",
+     "digest": "sha256:c1da2a5c9e0570335e57fdba8bc6ccfe6fb9626e61dec6ebbe3eb826cb52398e",
+     "expires": "2027-01-08"
+    },
+    {
+     "name": "exp01-airgap-results",
+     "digest": "sha256:09793584ec14f1c3e310d1411bf2fcce788248ca6956adefd02c59cb03e9b249",
+     "expires": "2027-01-08"
+    }
+   ]
   },
   {
    "id": "S1",

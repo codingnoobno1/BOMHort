@@ -45,5 +45,5 @@
 | `npm outdated --all` entries without installed version (170) | **open** (S4) | Match entries against installed packages |
 | Attested vs declared repository (E7) | **local** (L1): 218 / 218 match | CI confirmation |
 | OCI/containerd/client-go/Sigstore/in-toto techniques | not inspected | Read before implementation |
-| Committed state of exp01 E6/E7 code | committed in `aebfd60`; CI run R3 unreadable (fork 404); full-corpus E6 ran locally (L1) | see [RUN_INDEX](evidence/RUN_INDEX.md) |
-| Fork visibility | the `codingnoobno1` account returns 404 to everyone since 2026-12-08 | GitHub Support; until then fork links do not open |
+| Committed state of exp01 E6/E7 code | committed in `aebfd60`; CI runs R3 to R5 succeeded (result values not read); full-corpus E6 ran locally (L1) | see [RUN_INDEX](evidence/RUN_INDEX.md) |
+| Fork visibility | returned 404 from 2026-12-08; reachable again on 2026-12-09 | none; re-check links before sending |

@@ -1,7 +1,6 @@
 # GitHub Actions run index
 
-All experiment runs on the fork `codingnoobno1/BOMHort` as of 2026-12-07
-21:45 UTC, from the GitHub REST API (runs, attempts, jobs, artifacts). Job
+All experiment runs on the fork `codingnoobno1/BOMHort` as of 2026-12-09 17:35 UTC, from the GitHub REST API (runs, attempts, jobs, artifacts). Job
 summaries were read in the browser by the documentation author. Artifact
 contents were **not** downloaded or inspected. Historical results are kept
 per attempt; a newer run does not replace an older one.
@@ -15,7 +14,9 @@ experiment runs and are not listed.
 |---|---|---|---|---|---|---|---|
 | R1 | exp-dependency-intel | [47843041040](https://github.com/codingnoobno1/BOMHort/actions/runs/47843041040) / 1 | [`27a771c`](https://github.com/codingnoobno1/BOMHort/commit/27a771caf664b7909ed555837c5acf794e21fa44) | exp01 | 14:32:06 → 15:03:11 | success | air-gap 83/83 |
 | R2 | exp-dependency-intel | [47851221517](https://github.com/codingnoobno1/BOMHort/actions/runs/47851221517) / 1 | [`6bce529`](https://github.com/codingnoobno1/BOMHort/commit/6bce5290ded00cc9a855579d38d1a8d0d4d71471) | exp01 | 15:12:39 → 15:49:35 | success | air-gap 83/83 |
-| R3 | exp-dependency-intel | [47919370219](https://github.com/codingnoobno1/BOMHort/actions/runs/47919370219) / 1 | [`aebfd60`](https://github.com/codingnoobno1/BOMHort/commit/aebfd601033e93bed609910ad15cf60ae35719a0) | exp01 | 21:08:06 → — | **in progress** at 21:52 UTC; result **unreadable** since 2026-12-08 (fork returns 404, see below) | air-gap job succeeded; no results used |
+| R3 | exp-dependency-intel | [47919370219](https://github.com/codingnoobno1/BOMHort/actions/runs/47919370219) / 1 | [`aebfd60`](https://github.com/codingnoobno1/BOMHort/commit/aebfd601033e93bed609910ad15cf60ae35719a0) | exp01 | 21:08:06 → 22:16:27 | success | air-gap and live jobs succeeded; result values not read |
+| R4 | exp-dependency-intel | [47928102088](https://github.com/codingnoobno1/BOMHort/actions/runs/47928102088) / 1 | [`627bfae`](https://github.com/codingnoobno1/BOMHort/commit/627bfaed4b83d1e29db286a4c6575803da43546a) | exp01 | 21:54:15 → 23:02:06 | success | result values not read |
+| R5 | exp-dependency-intel | [48274081453](https://github.com/codingnoobno1/BOMHort/actions/runs/48274081453) / 1 (2026-12-09) | [`4af7a42`](https://github.com/codingnoobno1/BOMHort/commit/4af7a421cac4027f8f188dbe8b4fea2cf8b0b14c) | exp01 | 09:45:42 → 10:54:56 | success | result values not read |
 | S1 | exp-security-intel | [47882296855](https://github.com/codingnoobno1/BOMHort/actions/runs/47882296855/attempts/1) / 1 | [`f0f390d`](https://github.com/codingnoobno1/BOMHort/commit/f0f390d2d7714b4804a8d690cac94169ef0321b8) | exp02-security-intel | 17:44:04 → 17:57:16 | success | 40 pass / 2 fail |
 | S2 | exp-security-intel | [47882296855](https://github.com/codingnoobno1/BOMHort/actions/runs/47882296855/attempts/2) / 2 (manual re-run) | `f0f390d` | exp02-security-intel | 19:06:40 → 19:19:28 | success | 40 pass / 2 fail |
 | S3 | exp-security-intel | [47914343201](https://github.com/codingnoobno1/BOMHort/actions/runs/47914343201) / 1 | [`a24a430`](https://github.com/codingnoobno1/BOMHort/commit/a24a430a562e56d6bc6d6f038da44597eebf7c9c) | exp02-security-intel | 20:41:42 → 20:55:49 | success | 40 pass / 2 fail |
@@ -28,16 +29,13 @@ experiment runs and are not listed.
 | L1 | author's Windows machine, Git Bash | [`627bfae`](https://github.com/codingnoobno1/BOMHort/commit/627bfaed4b83d1e29db286a4c6575803da43546a) | 2026-12-09 07:47:33 → 09:43:18 | Python 3.12.6, node v24.13.0, npm 11.3.0 | 0 |
 
 Commands: `fetch_corpus.sh`, `fetch_hash_corpus.sh`,
-`pilot.py --corpus=corpus-github`, `report.py`. L1 fills the gap left by R3.
+`pilot.py --corpus=corpus-github`, `report.py`. L1 was run before R3 to R5 could be read; R3 to R5 are the CI runs of the same workflow.
 Its outputs (`pilot_live_corpus-github.json`, `REPORT-data.md`) are not
 committed; values from it are always labelled L1. 4 of 5 hash-corpus downloads
 failed (connection reset).
 
-**Fork visibility:** since 2026-12-08 every page of the `codingnoobno1`
-account, including this fork, its runs and the API, returns 404, also to the
-signed-in owner; `git push` still works. Links in these documents will work
-again once GitHub restores the account. The values here were recorded before
-that.
+**Fork visibility:** from 2026-12-08 the `codingnoobno1` account returned 404 for its pages and the API, also to the signed-in owner. It was reachable again when checked on 2026-12-09 (about 17:30 UTC; fork, run pages and API returned 200).
+R3 to R5 conclusions and artifacts were read from the API on that date; their result values (controls, counts) have not been read and are not used in these documents.
 
 Failed controls in S1, S2, S3, S4: `stale_cache` and `bomhort_api` (unknown SBOM
 id → 200). See [CACHE_FRESHNESS](../findings/CACHE_FRESHNESS.md),
@@ -51,6 +49,10 @@ id → 200). See [CACHE_FRESHNESS](../findings/CACHE_FRESHNESS.md),
 | R1 | Air-gapped simulation | 14:32:09 → 14:32:18 | success |
 | R2 | E1-E6 live on GitHub SBOM corpus | 15:12:42 → 15:49:34 | success |
 | R2 | Air-gapped simulation | 15:12:42 → 15:12:49 | success |
+| R4 | E1-E6 live on GitHub SBOM corpus | 21:54:18 → 23:02:05 | success |
+| R4 | Air-gapped simulation | 21:54:19 → 21:54:44 | success |
+| R5 | E1-E6 live on GitHub SBOM corpus | 2026-12-09 09:45:45 → 10:54:55 | success |
+| R5 | Air-gapped simulation | 2026-12-09 09:45:45 → 09:46:13 | success |
 | S1 | E8 / E9 / E10 | 17:44:06 → 17:45:27 / 17:49:07 / 17:49:21 | success |
 | S1 | E11-E13 stack | 17:49:10 → 17:57:03 | success |
 | S1 | Report | 17:57:05 → 17:57:15 | success |
@@ -72,6 +74,12 @@ id → 200). See [CACHE_FRESHNESS](../findings/CACHE_FRESHNESS.md),
 | R1 | exp01-airgap-results | 3,281 | sha256:8f20f5eeb61b6e351f3ee0afab3122e452b7860cd863a235b4eda85d937c9a3b | 2027-01-06 |
 | R2 | exp01-live-results | 915,287 | sha256:9bd308cede5fe19cd8566c3a76f1856a4070b13842eef14e8a0422bee34b5da4 | 2027-01-06 |
 | R2 | exp01-airgap-results | 3,297 | sha256:a855b200d777f03c1874e33e8bda8cddcdc2b65ede13d9f989b9911e79256ee6 | 2027-01-06 |
+| R3 | exp01-live-results | 1,428,786 | sha256:6f5c7e0e55c260dbc451210efdad923989498dce144f3b193db769b164a53ca6 | 2027-01-06 |
+| R3 | exp01-airgap-results | 3,333 | sha256:a296a331316be2be6957acfa95e650aac1eda4a66bc9c3c79f7ad4918e8fea9b | 2027-01-06 |
+| R4 | exp01-live-results | 1,429,565 | sha256:4d22a520f5b312f0ceee9c8e5e9284bff6ea109d7d168f0157bd09b80a4dcc10 | 2027-01-06 |
+| R4 | exp01-airgap-results | 3,335 | sha256:de11b61fd11bfa4ae4f97fd2c587a3568ba81eb23f2719170501fa91922142a0 | 2027-01-06 |
+| R5 | exp01-live-results | 1,423,322 | sha256:c1da2a5c9e0570335e57fdba8bc6ccfe6fb9626e61dec6ebbe3eb826cb52398e | 2027-01-08 |
+| R5 | exp01-airgap-results | 3,328 | sha256:09793584ec14f1c3e310d1411bf2fcce788248ca6956adefd02c59cb03e9b249 | 2027-01-08 |
 | S1 | e8-runtime, e9-frontend, e10-sast, e11-e13-stack, security-intel-report | — | — | **no longer listed**: the API lists only attempt 2's artifacts for run 47882296855 |
 | S2 | e8-runtime | 4,010,248 | sha256:6031a4d498d915e0a15f2447b48f0ff57d9a285ec8fff97faa5771db7a07d7a8 | 2027-03-07 |
 | S2 | e9-frontend | 192,579 | sha256:4c74a07d555ce4965b44e541e57d3046ff0c0d26012b2309052fa0fb752c9157 | 2027-03-07 |
