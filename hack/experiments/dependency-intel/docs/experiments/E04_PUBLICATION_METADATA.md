@@ -62,7 +62,10 @@ The figures "690 npm provenance records and 40 PyPI attestation records"
 were reported from an earlier local cache analysis. Neither run summary
 prints provenance counts, and the run artifacts (`exp01-live-results`,
 available until 2027-01-06) have not been inspected for them.
-**Status: not verified.** The E9 run did measure provenance on BOMHort's own
+**Status: not verified in CI; reproduced locally.** The local run L1 of
+`627bfae` (2026-12-09, see [RUN_INDEX](../evidence/RUN_INDEX.md)) printed
+689 of 2,544 npm versions with SLSA provenance and an attestation, and 40 of
+108 PyPI versions with an attestation, all marked verified by deps.dev. The E9 run did measure provenance on BOMHort's own
 lockfile: 218 of 402 installed packages have deps.dev provenance
 ([E9](E09_FRONTEND_SECURITY_INTELLIGENCE.md)).
 

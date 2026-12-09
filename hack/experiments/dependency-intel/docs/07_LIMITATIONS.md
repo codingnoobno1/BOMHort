@@ -35,14 +35,15 @@
 
 | Item | State | What would resolve it |
 |---|---|---|
-| 690 npm provenance / 40 PyPI attestation records | not verified | Inspect `exp01-live-results` (R2) |
+| 690 npm provenance / 40 PyPI attestation records | **reproduced locally** (L1: 689 / 40) | Inspect `exp01-live-results` (R2) for the CI value |
 | "4,379 of 4,487 with publishedAt" | contradicted by CI | Use R2 figures |
-| Five-repository E7 corpus (3,894 entries) | pending | Commit `fetch_hash_corpus.sh` on `exp01` and run CI |
+| Five-repository E7 corpus (3,894 entries) | pending: committed (`aebfd60`); L1 retry lost 4 of 5 downloads to connection resets | A CI run of `exp-dependency-intel.yml` once the fork is visible again |
 | Cause of 12,723 versionless records | **resolved** (S4): Syft CycloneDX file components ingested as records | — |
 | Body of the unknown-SBOM response | **resolved** (S4): `[]` on `/vulnerabilities` and `/licenses`, 404 JSON on `/dependencies` and `/detail` | — |
 | Trivy runtime identity via CPE/properties | **resolved** (S4): absent in all Trivy SBOMs; only in Trivy JSON image `ENV` | — |
 | 132 verified attestations vs 220 with attestation metadata | **open** (S4) | Inspect `npm-audit-signatures.txt` in `e9-frontend` |
 | `npm outdated --all` entries without installed version (170) | **open** (S4) | Match entries against installed packages |
-| Attested vs declared repository (E7) | computed, not reported | Inspect `e9-frontend` |
+| Attested vs declared repository (E7) | **local** (L1): 218 / 218 match | CI confirmation |
 | OCI/containerd/client-go/Sigstore/in-toto techniques | not inspected | Read before implementation |
-| Committed state of exp01 E6/E7 code | committed in `aebfd60`; CI run 47919370219 | see [RUN_INDEX](evidence/RUN_INDEX.md) |
+| Committed state of exp01 E6/E7 code | committed in `aebfd60`; CI run R3 unreadable (fork 404); full-corpus E6 ran locally (L1) | see [RUN_INDEX](evidence/RUN_INDEX.md) |
+| Fork visibility | the `codingnoobno1` account returns 404 to everyone since 2026-12-08 | GitHub Support; until then fork links do not open |

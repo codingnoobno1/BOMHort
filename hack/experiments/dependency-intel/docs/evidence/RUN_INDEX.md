@@ -15,11 +15,29 @@ experiment runs and are not listed.
 |---|---|---|---|---|---|---|---|
 | R1 | exp-dependency-intel | [47843041040](https://github.com/codingnoobno1/BOMHort/actions/runs/47843041040) / 1 | [`27a771c`](https://github.com/codingnoobno1/BOMHort/commit/27a771caf664b7909ed555837c5acf794e21fa44) | exp01 | 14:32:06 → 15:03:11 | success | air-gap 83/83 |
 | R2 | exp-dependency-intel | [47851221517](https://github.com/codingnoobno1/BOMHort/actions/runs/47851221517) / 1 | [`6bce529`](https://github.com/codingnoobno1/BOMHort/commit/6bce5290ded00cc9a855579d38d1a8d0d4d71471) | exp01 | 15:12:39 → 15:49:35 | success | air-gap 83/83 |
-| R3 | exp-dependency-intel | [47919370219](https://github.com/codingnoobno1/BOMHort/actions/runs/47919370219) / 1 | [`aebfd60`](https://github.com/codingnoobno1/BOMHort/commit/aebfd601033e93bed609910ad15cf60ae35719a0) | exp01 | 21:08:06 → — | **in progress** at 21:52 UTC | air-gap job succeeded; E1-E6 job running, no results used |
+| R3 | exp-dependency-intel | [47919370219](https://github.com/codingnoobno1/BOMHort/actions/runs/47919370219) / 1 | [`aebfd60`](https://github.com/codingnoobno1/BOMHort/commit/aebfd601033e93bed609910ad15cf60ae35719a0) | exp01 | 21:08:06 → — | **in progress** at 21:52 UTC; result **unreadable** since 2026-12-08 (fork returns 404, see below) | air-gap job succeeded; no results used |
 | S1 | exp-security-intel | [47882296855](https://github.com/codingnoobno1/BOMHort/actions/runs/47882296855/attempts/1) / 1 | [`f0f390d`](https://github.com/codingnoobno1/BOMHort/commit/f0f390d2d7714b4804a8d690cac94169ef0321b8) | exp02-security-intel | 17:44:04 → 17:57:16 | success | 40 pass / 2 fail |
 | S2 | exp-security-intel | [47882296855](https://github.com/codingnoobno1/BOMHort/actions/runs/47882296855/attempts/2) / 2 (manual re-run) | `f0f390d` | exp02-security-intel | 19:06:40 → 19:19:28 | success | 40 pass / 2 fail |
 | S3 | exp-security-intel | [47914343201](https://github.com/codingnoobno1/BOMHort/actions/runs/47914343201) / 1 | [`a24a430`](https://github.com/codingnoobno1/BOMHort/commit/a24a430a562e56d6bc6d6f038da44597eebf7c9c) | exp02-security-intel | 20:41:42 → 20:55:49 | success | 40 pass / 2 fail |
 | S4 | exp-security-intel | [47922156059](https://github.com/codingnoobno1/BOMHort/actions/runs/47922156059) / 1 | [`592e52a`](https://github.com/codingnoobno1/BOMHort/commit/592e52a7b22743925c95d299b95e61cfd67ef782) | exp02-security-intel | 21:22:32 → 21:38:14 | success | 40 pass / 2 fail; stale-cache reproduction test passes (gap demonstrated) |
+
+## Local run (not CI)
+
+| # | Where | Commit | Started → finished (UTC) | Tools | Exit |
+|---|---|---|---|---|---|
+| L1 | author's Windows machine, Git Bash | [`627bfae`](https://github.com/codingnoobno1/BOMHort/commit/627bfaed4b83d1e29db286a4c6575803da43546a) | 2026-12-09 07:47:33 → 09:43:18 | Python 3.12.6, node v24.13.0, npm 11.3.0 | 0 |
+
+Commands: `fetch_corpus.sh`, `fetch_hash_corpus.sh`,
+`pilot.py --corpus=corpus-github`, `report.py`. L1 fills the gap left by R3.
+Its outputs (`pilot_live_corpus-github.json`, `REPORT-data.md`) are not
+committed; values from it are always labelled L1. 4 of 5 hash-corpus downloads
+failed (connection reset).
+
+**Fork visibility:** since 2026-12-08 every page of the `codingnoobno1`
+account, including this fork, its runs and the API, returns 404, also to the
+signed-in owner; `git push` still works. Links in these documents will work
+again once GitHub restores the account. The values here were recorded before
+that.
 
 Failed controls in S1, S2, S3, S4: `stale_cache` and `bomhort_api` (unknown SBOM
 id → 200). See [CACHE_FRESHNESS](../findings/CACHE_FRESHNESS.md),
@@ -86,6 +104,10 @@ Its job summary remains readable at the attempt URL.
 | E3 stable newer major | not computed | 33 of 845 | added in R2 |
 | E6 checked | 882 | 1,708 | larger sample |
 | E6 disagreements | 3 (Go module deprecation) | 0 | sample / native check scope |
+
+L1 (`627bfae`, all versions, local): 4,952 unique PURLs, E4 4,365 / 4,471
+answered, 43 deprecated, E3 33 of 842, E6 4,348 checked with 1 disagreement
+(Go pubsub, see [E6](../experiments/E06_REGISTRY_STATUS.md)).
 
 ## S1 vs S2 vs S3 vs S4 (phase 2)
 

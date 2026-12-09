@@ -5,6 +5,7 @@ Verification status:
   listed run by the documentation author on 2026-12-07.
 - **Source-verified:** read in the source at the pinned commit.
 - **Not verified:** reported earlier, no supporting evidence inspected.
+- **Local (L1):** printed by a local run of `627bfae` on 2026-12-09; reproducible, not CI.
 - **Pending:** the experiment has not run in CI.
 
 Run links: R1 = [47843041040](https://github.com/codingnoobno1/BOMHort/actions/runs/47843041040) (`27a771c`),
@@ -23,7 +24,7 @@ Artifacts are not inspected unless stated; summary values are what the run print
 | Versions with `publishedAt` | E4 | 4,381 | 4,489 versions requested | 6bce529 | R2 | same | CI-verified (summary) | — |
 | Deprecated versions (deps.dev) | E4 | 40 | 4,489 versions requested | 6bce529 | R2 | same | CI-verified (summary) | — |
 | "4,379 of 4,487 with publication timestamps" | E4 | 4,379 | 4,487 | — | — | — | **Not verified**; contradicted by R1 (882/4,487) and R2 (4,381/4,489) | superseded |
-| 690 npm provenance / 40 PyPI attestation records | E4 | 690 / 40 | unknown | — | — | possibly in exp01-live-results | **Not verified** | not printed in any summary |
+| 690 npm provenance / 40 PyPI attestation records | E4 | 690 / 40 | unknown | — | — | possibly in exp01-live-results | **Not verified in CI**; L1 prints 689 / 40 (row below) | not printed in any CI summary |
 | PURLs matched to endoflife.date | E5 | 28 | 4,973 PURLs | 6bce529 | R2 | same | CI-verified (summary) | library-heavy corpus |
 | E6 versions compared, no disagreement | E6 | 1,708 | 1,708 sampled versions | 6bce529 | R2 | same | CI-verified (summary) | sampling caps |
 | Go disagreements (module deprecation) | E6 | 3 | 248 Go versions | 27a771c | R1 | exp01-live-results | CI-verified (summary) | native check then lacked `// Deprecated:` |
@@ -31,7 +32,12 @@ Artifacts are not inspected unless stated; summary values are what the run print
 | BOMHort UI hashes verified | E7 | 402 | 402 packages | f0f390d | S1, S2 | e9-frontend | CI-verified (summary) | lockfile-derived hashes |
 | Tamper control detected | E7 | 1 | 1 | f0f390d | S1, S2 | e9-frontend | CI-verified (summary) | — |
 | npm attested, deps.dev not | E7 | 2 | 402 packages | f0f390d | S1, S2 | e9-frontend | CI-verified (summary) | — |
-| Five npm SBOMs, 3,894 component entries | E7 | 3,894 | 5 SBOMs | uncommitted | — | — | **Pending** | local run only |
+| Five npm SBOMs, 3,894 component entries | E7 | 3,894 | 5 SBOMs | aebfd60 | — | — | **Pending** | L1 retry: 4 of 5 downloads reset; not used |
+| E6 full corpus: deps.dev and registry agree | E6 | 4,347 | 4,348 versions | 627bfae | L1 | local `pilot_live_corpus-github.json` | Local (L1) | 1 Go disagreement (pubsub), explained in E6 |
+| E6 live NuGet deprecations agree | E6 | 2 | 12 NuGet versions | 627bfae | L1 | same | Local (L1) | small sample |
+| Run 1 Go disagreements resolved by `// Deprecated:` | E6 | 3 | 3 | 627bfae | L1 | same | Local (L1) | — |
+| Attested repository matches declared repository | E7 | 218 | 218 | 627bfae | L1 | same | Local (L1) | npm only |
+| npm / PyPI provenance records | E4 | 689 / 40 | 2,544 npm / 108 PyPI | 627bfae | L1 | same | Local (L1) | earlier unverified "690 / 40" was one day older |
 | Offline lookups all `not_evaluated` | Offline | 83 | 83 lookups | 6bce529 | R1, R2 | exp01-airgap-results | CI-verified (summary) | deps.dev only blocked |
 | Images built and reporting exact Node version | E8 | 4 | 4 images | f0f390d | S1, S2 | e8-runtime | CI-verified (summary) | — |
 | Syft SBOMs naming exact runtime | E8 | 8 | 8 SBOMs (4 images × 2 formats) | f0f390d | S1, S2 | e8-runtime | CI-verified (summary) | name/PURL rule |

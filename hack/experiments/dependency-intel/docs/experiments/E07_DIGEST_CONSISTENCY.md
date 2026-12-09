@@ -51,7 +51,7 @@ the live E7 run → detected.
 export OUT=$PWD/out
 bash hack/experiments/security-intel/run_frontend.sh   # runs pilot.py with --hash-corpus=corpus-ui
 ```
-On `exp01` (after the pending files are committed):
+On `exp01` (committed in `aebfd60`):
 ```bash
 bash hack/experiments/dependency-intel/fetch_hash_corpus.sh
 python3 -I hack/experiments/dependency-intel/pilot.py --corpus=corpus-github
@@ -96,12 +96,22 @@ A result of "five commit-pinned npm SBOMs with 3,894 component entries" was
 reported from a local run of `fetch_hash_corpus.sh` (axios, node-red,
 jquery, webpack-dev-server, BOMHort ui). The script is uncommitted on
 `exp01` and, although committed on `exp02-security-intel`, is not called by
-that branch's workflow, so no CI run has executed it. **Status: pending.** It is not
-replaced here by the BOMHort-UI result.
+that branch's workflow, so no CI run has executed it.
+
+L1 (local run of `627bfae`, 2026-12-09) tried again: the GitHub raw downloads
+for axios, node-red, jquery and webpack-dev-server failed with
+`curl: (35) Recv failure: Connection was reset`, which the script reports as
+"missing package.json or package-lock.json (skipped)". Only the BOMHort UI
+SBOM was hashed, with the same result as CI (402/402 verified, tamper
+control detected). **Status: still pending.** The 3,894-entry figure is not
+used anywhere in these documents. The skip message should name the download
+failure; that is a script fix, not a finding.
 
 ### Attested repository vs declared repository
-Computed by `integrity()` but not printed in the run summary; it is in the
-`e9-frontend` artifact (not inspected). **Status: not reported.**
+Not printed in the CI summary. L1 printed it: for all **218** packages with
+an attestation that deps.dev also reports, the attested source repository
+matches the `repository` declared in package.json (0 mismatches). Local run
+only.
 
 ## Failed controls
 None.

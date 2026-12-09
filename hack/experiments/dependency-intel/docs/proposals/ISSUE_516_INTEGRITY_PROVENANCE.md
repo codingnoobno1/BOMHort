@@ -9,7 +9,8 @@
 | npm reports provenance for 220 of 402, deps.dev for 218 | E7 |
 | Package checksums are not stored in `sbom_packages` | [01_PROBLEM_STATEMENT](../01_PROBLEM_STATEMENT.md) |
 | Only an image-level `image_digest` is exposed | [E12](../experiments/E12_BOMHORT_API_INTEGRATION.md) |
-| Five-repository hash corpus | pending (not run in CI) |
+| Attested source repository matches the declared repository for 218 of 218 | E7, local run L1 |
+| Five-repository hash corpus | pending (not run in CI; local retry lost 4 of 5 downloads) |
 
 ## Minimum change
 1. **Schema (needs approval):** additive `package_hashes Array(String)`

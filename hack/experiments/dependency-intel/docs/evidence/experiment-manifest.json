@@ -71,7 +71,9 @@
    "completed": null,
    "conclusion": null,
    "status": "in_progress",
-   "observed": "2026-12-07T21:52:19Z"
+   "observed": "2026-12-07T21:52:19Z",
+   "readable": false,
+   "note": "Fork returns 404 since 2026-12-08; result cannot be read."
   },
   {
    "id": "S1",
@@ -207,6 +209,29 @@
     }
    ],
    "artifacts_expire": "2027-03-07"
+  },
+  {
+   "id": "L1",
+   "workflow": null,
+   "kind": "local",
+   "commit": "627bfaed4b83d1e29db286a4c6575803da43546a",
+   "branch": "exp01",
+   "started": "2026-12-09T07:47:33Z",
+   "completed": "2026-12-09T09:43:18Z",
+   "exit_code": 0,
+   "tools": {
+    "python": "3.12.6",
+    "node": "v24.13.0",
+    "npm": "11.3.0"
+   },
+   "commands": [
+    "fetch_corpus.sh",
+    "fetch_hash_corpus.sh",
+    "pilot.py --corpus=corpus-github",
+    "report.py live_corpus-github"
+   ],
+   "outputs_committed": false,
+   "notes": "4 of 5 hash-corpus downloads failed with curl (35) connection reset"
   }
  ],
  "experiments": [
