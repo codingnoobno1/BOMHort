@@ -17,6 +17,7 @@ experiment runs and are not listed.
 | R3 | exp-dependency-intel | [47919370219](https://github.com/codingnoobno1/BOMHort/actions/runs/47919370219) / 1 | [`aebfd60`](https://github.com/codingnoobno1/BOMHort/commit/aebfd601033e93bed609910ad15cf60ae35719a0) | exp01 | 21:08:06 → 22:16:27 | success | air-gap and live jobs succeeded; result values not read |
 | R4 | exp-dependency-intel | [47928102088](https://github.com/codingnoobno1/BOMHort/actions/runs/47928102088) / 1 | [`627bfae`](https://github.com/codingnoobno1/BOMHort/commit/627bfaed4b83d1e29db286a4c6575803da43546a) | exp01 | 21:54:15 → 23:02:06 | success | result values not read |
 | R5 | exp-dependency-intel | [48274081453](https://github.com/codingnoobno1/BOMHort/actions/runs/48274081453) / 1 (2026-12-09) | [`4af7a42`](https://github.com/codingnoobno1/BOMHort/commit/4af7a421cac4027f8f188dbe8b4fea2cf8b0b14c) | exp01 | 09:45:42 → 10:54:56 | success | result values not read |
+| R6 | exp-dependency-intel | [48363895470](https://github.com/codingnoobno1/BOMHort/actions/runs/48363895470) / 1 (2026-12-09) | [`b420d77`](https://github.com/codingnoobno1/BOMHort/commit/b420d7716765ceee6be94494a9c0586e9eaf7ac2) | exp01 | 17:37:26 → 18:47:57 | success | air-gap 83/83; E6 and E7 read from the job summary 2026-12-10 |
 | S1 | exp-security-intel | [47882296855](https://github.com/codingnoobno1/BOMHort/actions/runs/47882296855/attempts/1) / 1 | [`f0f390d`](https://github.com/codingnoobno1/BOMHort/commit/f0f390d2d7714b4804a8d690cac94169ef0321b8) | exp02-security-intel | 17:44:04 → 17:57:16 | success | 40 pass / 2 fail |
 | S2 | exp-security-intel | [47882296855](https://github.com/codingnoobno1/BOMHort/actions/runs/47882296855/attempts/2) / 2 (manual re-run) | `f0f390d` | exp02-security-intel | 19:06:40 → 19:19:28 | success | 40 pass / 2 fail |
 | S3 | exp-security-intel | [47914343201](https://github.com/codingnoobno1/BOMHort/actions/runs/47914343201) / 1 | [`a24a430`](https://github.com/codingnoobno1/BOMHort/commit/a24a430a562e56d6bc6d6f038da44597eebf7c9c) | exp02-security-intel | 20:41:42 → 20:55:49 | success | 40 pass / 2 fail |
@@ -53,6 +54,8 @@ id → 200). See [CACHE_FRESHNESS](../findings/CACHE_FRESHNESS.md),
 | R4 | Air-gapped simulation | 21:54:19 → 21:54:44 | success |
 | R5 | E1-E6 live on GitHub SBOM corpus | 2026-12-09 09:45:45 → 10:54:55 | success |
 | R5 | Air-gapped simulation | 2026-12-09 09:45:45 → 09:46:13 | success |
+| R6 | E1-E6 live on GitHub SBOM corpus | 2026-12-09 17:37:29 → 18:47:57 | success |
+| R6 | Air-gapped simulation (deps.dev unreachable) | 2026-12-09 17:37:29 → 17:37:52 | success |
 | S1 | E8 / E9 / E10 | 17:44:06 → 17:45:27 / 17:49:07 / 17:49:21 | success |
 | S1 | E11-E13 stack | 17:49:10 → 17:57:03 | success |
 | S1 | Report | 17:57:05 → 17:57:15 | success |
@@ -80,6 +83,8 @@ id → 200). See [CACHE_FRESHNESS](../findings/CACHE_FRESHNESS.md),
 | R4 | exp01-airgap-results | 3,335 | sha256:de11b61fd11bfa4ae4f97fd2c587a3568ba81eb23f2719170501fa91922142a0 | 2027-01-06 |
 | R5 | exp01-live-results | 1,423,322 | sha256:c1da2a5c9e0570335e57fdba8bc6ccfe6fb9626e61dec6ebbe3eb826cb52398e | 2027-01-08 |
 | R5 | exp01-airgap-results | 3,328 | sha256:09793584ec14f1c3e310d1411bf2fcce788248ca6956adefd02c59cb03e9b249 | 2027-01-08 |
+| R6 | exp01-live-results | 1,424,000 | sha256:e37f18a764ba615f67b298b8b1c42b5e0627f5db49bcba8374a1d5caf7085e82 | 2027-01-08 |
+| R6 | exp01-airgap-results | 3,329 | sha256:9e1399909754e1c1286cbf941a666ab8a9d1c0b9a3a4dd523c9974e8983a1ed1 | 2027-01-08 |
 | S1 | e8-runtime, e9-frontend, e10-sast, e11-e13-stack, security-intel-report | — | — | **no longer listed**: the API lists only attempt 2's artifacts for run 47882296855 |
 | S2 | e8-runtime | 4,010,248 | sha256:6031a4d498d915e0a15f2447b48f0ff57d9a285ec8fff97faa5771db7a07d7a8 | 2027-03-07 |
 | S2 | e9-frontend | 192,579 | sha256:4c74a07d555ce4965b44e541e57d3046ff0c0d26012b2309052fa0fb752c9157 | 2027-03-07 |

@@ -8,7 +8,7 @@ the "after" column exists yet.
 
 | Signal | Before: stored | Before: API | E12 observed state (17,625 component records) | Experiment evidence that a source can answer it | After (proposed) |
 |---|---|---|---|---|---|
-| Installed version | yes | yes | 4,890 of 4,894 package records (99.92%); the 12,731 records without a PURL are Syft CycloneDX file entries ([SBOM_NORMALIZATION](findings/SBOM_NORMALIZATION.md)) | — | unchanged |
+| Installed version | yes | yes | 4,890 of 4,894 package records (99.92%); 12,719 of the 12,731 records without a PURL are Syft CycloneDX file entries ([SBOM_NORMALIZATION](findings/SBOM_NORMALIZATION.md)) | — | unchanged |
 | Known vulnerabilities | yes | yes | 168 with a finding, 17,457 none | — | unchanged |
 | License | yes | yes | 4,854 of 4,894 package records (99.18%) | — | unchanged |
 | Latest stable version | no (computed transiently for licenses) | no | no API key matched | E2: definite answer for 97% npm, 85% Cargo, 83% Go, 69% PyPI, 29% Maven, 16% NuGet unique PURLs | stored per package with source and `fetched_at` |

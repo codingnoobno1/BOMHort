@@ -103,9 +103,27 @@ for axios, node-red, jquery and webpack-dev-server failed with
 `curl: (35) Recv failure: Connection was reset`, which the script reports as
 "missing package.json or package-lock.json (skipped)". Only the BOMHort UI
 SBOM was hashed, with the same result as CI (402/402 verified, tamper
-control detected). **Status: still pending.** The 3,894-entry figure is not
+control detected). Status after L1: pending (see the CI result below). The 3,894-entry figure is not
 used anywhere in these documents. The skip message should name the download
 failure; that is a script fix, not a finding.
+
+#### CI result
+Run [48363895470](https://github.com/codingnoobno1/BOMHort/actions/runs/48363895470) (`b420d77`, 2026-12-09; job summary read 2026-12-10):
+
+| Measure | Value |
+|---|---|
+| SBOMs | 5 |
+| Unique PURLs with a hash | 2,611 (137 skipped, no hash) |
+| Verified against the registry | 2,611 of 2,611 |
+| Flipped-hash control detected | yes |
+| npm none / deps.dev none | 1,596 |
+| npm attested / deps.dev attested | 992 |
+| npm attested / deps.dev none | 22 |
+| deps.dev unknown | 1 |
+| Attested repository matches declared repository | 992 of 992 |
+
+The summary does not print the number of component entries, so the 3,894
+figure remains unconfirmed.
 
 ### Attested repository vs declared repository
 Not printed in the CI summary. L1 printed it: for all **218** packages with

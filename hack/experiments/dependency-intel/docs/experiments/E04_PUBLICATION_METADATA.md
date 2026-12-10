@@ -59,10 +59,10 @@ Deprecated examples (run 2): `@types/uuid@11.0.0`, `uuid@8.3.2`,
 
 ### Provenance counts
 The figures "690 npm provenance records and 40 PyPI attestation records"
-were reported from an earlier local cache analysis. Neither run summary
+were reported from an earlier local cache analysis. Neither of the two earlier run summaries
 prints provenance counts, and the run artifacts (`exp01-live-results`,
 available until 2027-01-06) have not been inspected for them.
-**Status: not verified in CI; reproduced locally.** The local run L1 of
+**Status: checked in CI.** Run [48363895470](https://github.com/codingnoobno1/BOMHort/actions/runs/48363895470) (`b420d77`, read 2026-12-10) prints 689 of 2,543 npm versions with provenance and 40 of 108 PyPI versions with an attestation, so quote 689 rather than 690. The local run L1 of
 `627bfae` (2026-12-09, see [RUN_INDEX](../evidence/RUN_INDEX.md)) printed
 689 of 2,544 npm versions with SLSA provenance and an attestation, and 40 of
 108 PyPI versions with an attestation, all marked verified by deps.dev. The E9 run did measure provenance on BOMHort's own

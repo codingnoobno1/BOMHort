@@ -24,7 +24,7 @@ Artifacts are not inspected unless stated; summary values are what the run print
 | Versions with `publishedAt` | E4 | 4,381 | 4,489 versions requested | 6bce529 | R2 | same | CI-verified (summary) | — |
 | Deprecated versions (deps.dev) | E4 | 40 | 4,489 versions requested | 6bce529 | R2 | same | CI-verified (summary) | — |
 | "4,379 of 4,487 with publication timestamps" | E4 | 4,379 | 4,487 | — | — | — | **Not verified**; contradicted by R1 (882/4,487) and R2 (4,381/4,489) | superseded |
-| 690 npm provenance / 40 PyPI attestation records | E4 | 690 / 40 | unknown | — | — | possibly in exp01-live-results | **Not verified in CI**; L1 prints 689 / 40 (row below) | not printed in any CI summary |
+| 690 npm provenance / 40 PyPI attestation records | E4 | 690 / 40 | unknown | — | — | — | Superseded by CI: 689 / 40 (R6 row below) | npm figure differs by one |
 | PURLs matched to endoflife.date | E5 | 28 | 4,973 PURLs | 6bce529 | R2 | same | CI-verified (summary) | library-heavy corpus |
 | E6 versions compared, no disagreement | E6 | 1,708 | 1,708 sampled versions | 6bce529 | R2 | same | CI-verified (summary) | sampling caps |
 | Go disagreements (module deprecation) | E6 | 3 | 248 Go versions | 27a771c | R1 | exp01-live-results | CI-verified (summary) | native check then lacked `// Deprecated:` |
@@ -32,7 +32,7 @@ Artifacts are not inspected unless stated; summary values are what the run print
 | BOMHort UI hashes verified | E7 | 402 | 402 packages | f0f390d | S1, S2 | e9-frontend | CI-verified (summary) | lockfile-derived hashes |
 | Tamper control detected | E7 | 1 | 1 | f0f390d | S1, S2 | e9-frontend | CI-verified (summary) | — |
 | npm attested, deps.dev not | E7 | 2 | 402 packages | f0f390d | S1, S2 | e9-frontend | CI-verified (summary) | — |
-| Five npm SBOMs, 3,894 component entries | E7 | 3,894 | 5 SBOMs | aebfd60 | — | — | **Pending** | L1 retry: 4 of 5 downloads reset; not used |
+| Five npm SBOMs, 3,894 component entries | E7 | 3,894 | 5 SBOMs | b420d77 | R6 | — | 5 SBOMs CI-verified; entry count **not verified** | summary prints unique PURLs, not entries |
 | E6 full corpus: deps.dev and registry agree | E6 | 4,347 | 4,348 versions | 627bfae | L1 | local `pilot_live_corpus-github.json` | Local (L1) | 1 Go disagreement (pubsub), explained in E6 |
 | E6 live NuGet deprecations agree | E6 | 2 | 12 NuGet versions | 627bfae | L1 | same | Local (L1) | small sample |
 | Run 1 Go disagreements resolved by `// Deprecated:` | E6 | 3 | 3 | 627bfae | L1 | same | Local (L1) | — |
@@ -81,3 +81,7 @@ Artifacts are not inspected unless stated; summary values are what the run print
 | `npm audit signatures`: verified signatures / attestations | E7/E9 | 285 / 132 | audited count not extracted | 592e52a | S4 | e9-frontend `npm-audit-signatures.txt` | CI-verified (summary) | 132 vs 220 available **not explained** |
 | Stale-metadata reproduction test passes (gap present) | E13 | 1 | 1 test | 592e52a | S4 | e9-frontend `test_stale_cache.log` | CI-verified (summary) + local run | pilot cache only |
 | Trivy DB timestamp for E8/E9 counts | E8/E9 | 2026-12-07T13:03:22Z | — | 592e52a | S4 | `trivy-version.json` | CI-verified (summary) | earlier runs did not record it |
+| Five-repository hashes verified | E7 | 2,611 | 2,611 PURLs with a hash (137 without) | b420d77 | R6 | exp01-live-results | CI-verified (summary) | npm only; one run |
+| Attested repository matches declared | E7 | 992 | 992 attested packages | b420d77 | R6 | same | CI-verified (summary) | — |
+| E6 full corpus: versions checked, disagreements | E6 | 1 disagreement | 4,355 versions | b420d77 | R6 | same | CI-verified (summary) | 1 Go version not evaluated |
+| npm / PyPI provenance records | E4 | 689 / 40 | 2,543 npm / 108 PyPI | b420d77 | R6 | same | CI-verified (summary) | — |

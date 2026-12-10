@@ -57,12 +57,12 @@ PRs for the primary goals, two weeks for optional work or review buffer).
 | 1 | **"No vulnerability" is not "up to date".** BOMHort UI: npm audit and Trivy report 0 of 402 vulnerable; 211 of 402 are behind (53 major, 158 minor/patch). deps.dev and the npm registry agree on all 211, class for class. | [E9](experiments/E09_FRONTEND_SECURITY_INTELLIGENCE.md); runs [47882296855](https://github.com/codingnoobno1/BOMHort/actions/runs/47882296855), [47914343201](https://github.com/codingnoobno1/BOMHort/actions/runs/47914343201), [47922156059](https://github.com/codingnoobno1/BOMHort/actions/runs/47922156059) | #509 is a separate signal, not a by-product of vulnerability scanning |
 | 2 | **"Latest" needs a source.** The `latest` dist-tag differs from the highest stable version for 2 packages (one tag points at a prerelease); 134 of 158 minor/patch-behind packages have an update inside `^installed`; 2 of 18 direct dependencies are capped by their declared range. | [E9](experiments/E09_FRONTEND_SECURITY_INTELLIGENCE.md), run 47922156059 | Store latest stable, dist-tag and latest compatible separately |
 | 3 | **Runtime EOL depends on the SBOM generator.** For Node 16/18/22/24 images, Syft records the exact runtime (PURL, name, CPE) in 8 of 8 SBOMs; Trivy's SBOMs contain the version nowhere, also with `--detection-priority comprehensive`. Node 16 and 18 are EOL. | [E8](experiments/E08_RUNTIME_IMAGE_MATRIX.md), [RUNTIME_IDENTITY_COVERAGE](findings/RUNTIME_IDENTITY_COVERAGE.md) | #510 must report `runtime_not_in_sbom`, never "not EOL" |
-| 4 | **BOMHort's API exposes none of the signals — and its data is good.** 17 SBOMs, 17,625 records: no field for latest, distance, lifecycle, publication or provenance. 4,890 of 4,894 package records carry a version; the other 12,731 records are Syft CycloneDX file entries the parser ingests as components. | [E12](experiments/E12_BOMHORT_API_INTEGRATION.md), [SBOM_NORMALIZATION](findings/SBOM_NORMALIZATION.md), [`cyclonedx/parser.go:349`](https://github.com/codingnoobno1/BOMHort/blob/6bce5290ded00cc9a855579d38d1a8d0d4d71471/backend/internal/cyclonedx/parser.go#L349-L364) | Coverage must be measured on package records; file records are a separate question for maintainers |
+| 4 | **BOMHort's API exposes none of the signals — and its data is good.** 17 SBOMs, 17,625 records: no field for latest, distance, lifecycle, publication or provenance. 4,890 of 4,894 package records carry a version; the other 12,731 records have no PURL, and 12,719 of them are Syft CycloneDX file entries the parser ingests as components. | [E12](experiments/E12_BOMHORT_API_INTEGRATION.md), [SBOM_NORMALIZATION](findings/SBOM_NORMALIZATION.md), [`cyclonedx/parser.go:349`](https://github.com/codingnoobno1/BOMHort/blob/6bce5290ded00cc9a855579d38d1a8d0d4d71471/backend/internal/cyclonedx/parser.go#L349-L364) | Coverage must be measured on package records; file records are a separate question for maintainers |
 | 5 | **Evidence needs an age, and "not found" must not look like "empty".** A planted stale "latest" was served as current (reproduced offline by a unit test); `registry_license_cache` stores `fetched_at` but never reads it; an unknown SBOM id returns 200 `[]` on `/vulnerabilities` and `/licenses` but 404 on `/dependencies` and `/detail`. | [CACHE_FRESHNESS](findings/CACHE_FRESHNESS.md), [NONEXISTENT_SBOM_API](findings/NONEXISTENT_SBOM_API.md), [`queries_registry_cache.go:10`](https://github.com/codingnoobno1/BOMHort/blob/6bce5290ded00cc9a855579d38d1a8d0d4d71471/backend/internal/clickhouse/queries_registry_cache.go#L10) | Freshness and explicit states are requirements, not polish |
 
 Also measured, for the optional goals: versionbatch returns `publishedAt`
 for 4,381 of 4,489 versions (40 deprecated); deps.dev `isDeprecated` matched
-registry-native status in 24 of 24 control checks across five ecosystems;
+registry-native status in 12 of 12 control cases across five ecosystems;
 402 of 402 UI package hashes match, including SHA-512 computed from the
 downloaded tarballs; `npm audit signatures` verified 285 registry signatures
 and 132 attestations
@@ -122,11 +122,10 @@ Source lines: [SOURCE_INDEX](evidence/SOURCE_INDEX.md), pinned to `6bce529`
   check works, not that tampering is rare.
 - Open: why 132 attestations verify while 220 packages carry attestation
   metadata.
-- E6 on the full corpus (4,348 versions, 1 explained disagreement) and the
-  attested-vs-declared repository check (218/218) come from a local run
-  (L1), not CI.
-- The five-repository hash corpus has not run: the local retry lost 4 of 5
-  downloads to connection resets.
+- The full-corpus registry comparison (4,355 versions, 1 disagreement) and the
+  five-repository hash check (2,611 of 2,611 npm packages with a hash verified,
+  137 without one) rest on a single CI run
+  ([48363895470](https://github.com/codingnoobno1/BOMHort/actions/runs/48363895470)).
 
 Full list: [07_LIMITATIONS.md](07_LIMITATIONS.md).
 

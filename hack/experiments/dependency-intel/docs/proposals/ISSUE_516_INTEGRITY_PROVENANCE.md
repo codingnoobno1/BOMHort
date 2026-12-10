@@ -10,7 +10,7 @@
 | Package checksums are not stored in `sbom_packages` | [01_PROBLEM_STATEMENT](../01_PROBLEM_STATEMENT.md) |
 | Only an image-level `image_digest` is exposed | [E12](../experiments/E12_BOMHORT_API_INTEGRATION.md) |
 | Attested source repository matches the declared repository for 218 of 218 | E7, local run L1 |
-| Five-repository hash corpus | pending (not run in CI; local retry lost 4 of 5 downloads) |
+| Five-repository hash corpus | 2,611 of 2,611 verified in CI run 48363895470 |
 
 ## Minimum change
 1. **Schema (needs approval):** additive `package_hashes Array(String)`

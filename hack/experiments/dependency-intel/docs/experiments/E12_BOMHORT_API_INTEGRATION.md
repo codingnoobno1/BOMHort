@@ -100,9 +100,8 @@ fixture images were rebuilt. It is not a per-package artifact digest.
 | Unique package identities (PURL without qualifiers) | 1,135 (402 from the UI SBOM) |
 | Runtime components | 8 (one per Syft SBOM) |
 
-The records without a PURL are the CycloneDX `type: file` components of the
-four Syft CycloneDX SBOMs (3,202 + 3,193 + 3,188 + 3,136 = 12,719 file
-records). The API returned exactly as many records as each document has
+Of the 12,731 records without a PURL, 12,719 are CycloneDX `type: file`
+components of the four Syft CycloneDX SBOMs (3,202 + 3,193 + 3,188 + 3,136). The API returned exactly as many records as each document has
 top-level components, for all 17 SBOMs. Cause and generator comparison:
 [findings/SBOM_NORMALIZATION.md](../findings/SBOM_NORMALIZATION.md).
 

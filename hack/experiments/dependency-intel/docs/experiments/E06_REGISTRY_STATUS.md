@@ -105,6 +105,10 @@ All 12 controls passed again in L1.
 BOMHort UI lockfile (phase 2, npm only): 403 versions checked, 403 clean on
 both sides, 0 disagreements.
 
+**CI confirmation:** run [48363895470](https://github.com/codingnoobno1/BOMHort/actions/runs/48363895470) checked 4,355 versions of the full corpus; one
+disagreement (`cloud.google.com/go/pubsub@v1.50.1`, deprecated natively, not on
+deps.dev), one Go version not evaluated, and all 12 control cases passed.
+
 ## Failed controls
 None in the final runs.
 
